@@ -322,7 +322,7 @@
 <script>
 // Private links are handed in by the Pi's startup script (in the page address), so they never live on GitHub.
 (() => { const q = new URLSearchParams(location.search), C = window.DASH_CONFIG;
-  if (q.get("sheet")) C.sheetPublishedUrl = q.get("sheet");
+  if (/\/d\/e\//.test(q.get("sheet") || "")) C.sheetPublishedUrl = q.get("sheet");   // only a real published link
   if (q.get("form")) C.poll.formUrl = q.get("form");
   if (q.get("votes")) C.poll.responsesCsvUrl = q.get("votes"); })();
 </script>
