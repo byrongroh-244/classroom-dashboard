@@ -19,7 +19,7 @@
   #top{position:fixed;inset:0 0 auto 0;height:calc(var(--u)*7);display:flex;align-items:center;
     justify-content:space-between;padding:0 calc(var(--u)*3);border-bottom:calc(var(--u)*.35) solid var(--red);z-index:5;background:#000}
   .brand{display:flex;align-items:center;gap:calc(var(--u)*1.1)}
-  .brand svg{height:calc(var(--u)*4);width:auto}
+  .brand .hawk{height:calc(var(--u)*5.2);width:auto;display:block}
   .brand .b1{font-size:calc(var(--u)*2.3);font-weight:900;letter-spacing:.06em;line-height:1}
   .brand .b2{font-size:calc(var(--u)*1.35);font-weight:800;letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-top:calc(var(--u)*.3)}
   #top .title{font-size:calc(var(--u)*2.4);font-weight:700;letter-spacing:.02em}
@@ -149,7 +149,7 @@
   .scanvote{font-size:calc(var(--u)*3.6);font-weight:900;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
 
   /* ---------- night ---------- */
-  #night{position:fixed;inset:0;background:#000;display:none;align-items:flex-end;justify-content:flex-end;padding:3vw;z-index:20}
+  #night{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3vw;z-index:20}
   #night div{color:#333;font-size:3vw;font-weight:700}
   #preview{position:fixed;right:calc(var(--u)*3);bottom:calc(var(--u)*3.4);background:#fff;color:#000;font-weight:800;
     font-size:calc(var(--u)*1.2);padding:calc(var(--u)*.3) calc(var(--u)*.9);border-radius:999px;display:none;z-index:6;letter-spacing:.08em}
@@ -158,9 +158,12 @@
   .wxi{width:1.35em;height:1.35em;display:block}
   #top .right>*{white-space:nowrap}
   .mini i .wxi{margin:0 auto}
+  .hawk-wm{position:absolute;right:-6%;bottom:-10%;height:88%;opacity:.16;pointer-events:none;z-index:0}
+  .nowday>*:not(.hawk-wm){position:relative;z-index:1}
+  .dayblock.red .hawk-wm{opacity:.22;filter:grayscale(1) brightness(1.6)}
   /* ===== RIGHT NOW ===== */
   .nowgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*2.2);height:100%;min-height:0}
-  .nowday{grid-row:1 / span 2;min-height:0}
+  .nowday{grid-row:1 / span 2;min-height:0;overflow:hidden}
   .nowday .big{font-size:calc(var(--u)*10)}
   .daylist{min-height:0;overflow:hidden}
   .bigclock{font-size:calc(var(--u)*7);font-weight:900;letter-spacing:-.02em;line-height:1}
@@ -307,7 +310,7 @@
     .nowgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
     .daylist{min-height:0;overflow:hidden}
     .nowday{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date date" "big clock" "sp sp";
-      align-items:end;gap:calc(var(--u)*1.2) calc(var(--u)*2);padding:calc(var(--u)*2.6) calc(var(--u)*3);overflow:visible}
+      align-items:end;gap:calc(var(--u)*1.2) calc(var(--u)*2);padding:calc(var(--u)*2.6) calc(var(--u)*3);overflow:hidden}
     .nowday .date{grid-area:date}.nowday .big{grid-area:big;font-size:calc(var(--u)*9.5)}
     .nowday .bigclock{grid-area:clock;font-size:calc(var(--u)*6.5);text-align:right}.nowday .special{grid-area:sp}
     .nowpanel{padding:calc(var(--u)*2.4) calc(var(--u)*3)}
@@ -331,7 +334,8 @@
     #stage{inset:calc(var(--u)*8.5) 0 calc(var(--u)*3.4) 0}
     #top .right{gap:calc(var(--u)*1.4)}
     #topdate{font-size:calc(var(--u)*2)} #toppill{font-size:calc(var(--u)*1.6);padding:calc(var(--u)*.5) calc(var(--u)*1.1)} #clock{font-size:calc(var(--u)*3)}
-    .brand .b1{font-size:calc(var(--u)*2.4)}
+    .brand .b1{font-size:calc(var(--u)*2.1)} .brand .hawk{height:calc(var(--u)*4.6)} .brand{gap:calc(var(--u)*.8)}
+    #top .right{gap:calc(var(--u)*1.1)} #clock{font-size:calc(var(--u)*2.8)} #topdate{font-size:calc(var(--u)*1.8)} #toppill{padding:calc(var(--u)*.45) calc(var(--u)*.9)}
     .qr{width:calc(var(--u)*26)!important;height:calc(var(--u)*26)!important}
     .poll{gap:calc(var(--u)*2.5)!important}
   }
@@ -339,13 +343,13 @@
 </head>
 <body>
 <div id="top">
-  <div class="brand"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M2 10 L30 26 L58 10 L52 22 L30 40 L8 22 Z" fill="#c8102e"/><path d="M14 20 L30 29 L46 20 L42 26 L30 35 L18 26 Z" fill="#fff"/></svg>
+  <div class="brand"><img class="hawk" src="hawk.png" alt="">
     <div><div class="b1" id="title"></div><div class="b2" id="subtitle"></div></div></div>
   <div class="right"><span id="topdate"></span><span id="toppill" class="pill none">—</span><span id="clock" class="num"></span></div>
 </div>
 <div id="stage"></div>
 <div id="bottom"><div id="dots"></div><div id="bar"><b></b></div><div id="status"></div></div>
-<div id="night"><div id="nightclock"></div></div>
+<div id="night"><img src="hawk.png" alt="" style="width:22vw;opacity:.14;margin-bottom:2vw"><div id="nightclock"></div></div>
 <div id="preview">PREVIEW · SAMPLE DATA</div>
 
 <script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
@@ -754,7 +758,7 @@ function slideNow() {
   const k = todayKey(), c = colorOf(k), d = now();
   const sp = specials[k];
   return { html: `<div class="nowgrid">
-    <div class="dayblock ${c || "none"} nowday">
+    <div class="dayblock ${c || "none"} nowday"><img class="hawk-wm" src="hawk.png" alt="">
       <div class="date">${esc(fmtLong(k))}</div>
       <div class="big">${c ? colorWord(c).toUpperCase() : "NO SCHOOL"}${c ? "<small>DAY</small>" : ""}</div>
       ${sp ? `<div class="special">${esc(sp)}</div>` : ""}
