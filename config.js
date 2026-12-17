@@ -11,9 +11,9 @@ window.DASH_CONFIG = {
   title: "Math",
 
   // ---------- Your "Math Calendar 26/27" Google Sheet ----------
-  // In the sheet: File > Share > Publish to web > "Entire document" + "Comma-separated values (.csv)" > Publish.
-  // Copy the link it gives you and paste it below. Only the link matters; the tab ids below are filled in already.
-  sheetPublishedUrl: "PASTE_PUBLISHED_LINK_HERE",
+  // Published (File > Share > Publish to web, Entire document, CSV) on Dec 17, 2026.
+
+  sheetPublishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSMUNSBwwr8r-0mz1ozjDQZYDEgVH_MqASS3Mcp8ukdRGRulFga7WNMerf45fVgaGGgGyG7VDH1d7wu/pub?output=csv",
 
   // Sheet21 = your list of school days, in Red/Black pairs (first of each pair = Red).
   // If you ever add a 3rd column to it with "Red" or "Black", that wins over the pair order.
