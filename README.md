@@ -73,7 +73,7 @@ Everything is in `config.js` (edit it on GitHub):
 - the title in the corner
 
 ## Testing on any computer
-Open `index.html` in a browser. Until a published link is in `config.js`, it shows a **PREVIEW · SAMPLE DATA** snapshot of your sheet from Dec 17.
+Open the site with `?preview` added to the address to see a **PREVIEW · SAMPLE DATA** snapshot of your sheet from Dec 17. Without `?preview` and with no sheet link, the dashboard says **Google Sheet not linked**.
 To preview a different day or time, add `?date=2027-01-20&time=13:10` to the address. Add `&snowing` to see the snow glow.
 
 ## Fixing the clock

@@ -380,7 +380,8 @@ function parseCSV(t) {
 }
 
 /* ============ data loading ============ */
-const PREVIEW = !!window.PREVIEW_DATA && (params.has("preview") || !/\/d\/e\//.test(C.sheetPublishedUrl || ""));
+const PREVIEW = !!window.PREVIEW_DATA && params.has("preview");            // sample data only when asked for (?preview)
+const SHEET_OK = /\/d\/e\//.test(C.sheetPublishedUrl || "");
 function sheetUrl(gid) {
   const m = (C.sheetPublishedUrl || "").match(/\/d\/e\/([^/]+)/);
   return m ? `https://docs.google.com/spreadsheets/d/e/${m[1]}/pub?gid=${gid}&single=true&output=csv` : null;
@@ -701,6 +702,7 @@ const periodName = p => p.cls ? `${p.label} · ${p.cls}` : p.label;
 function nowPanelHTML() {
   const cp = currentPeriod();
   const k = todayKey();
+  if (!PREVIEW && !SHEET_OK) return `<div class="np-label">Setup needed</div><div class="np-title">Google Sheet not linked</div><div class="np-next">On the Pi, add the published sheet link to <b>~/dashboard-kiosk/links.conf</b>, then reboot.</div>`;
   if (cp.state === "none") { const nd = nextSchoolDay(k); return `<div class="np-label">No school today</div><div class="np-title">${esc(specials[k] || (fromKey(k).getDay() % 6 === 0 ? "Enjoy the weekend!" : "No classes"))}</div>${nd ? `<div class="np-next">Back on <b>${esc(fmtShort(nd))}</b> · ${colorWord(colorOf(nd))} Day</div>` : ""}`; }
   if (cp.state === "after") { const nd = nextSchoolDay(k); return `<div class="np-label">Right now</div><div class="np-title">School's out</div>${nd ? `<div class="np-next">Next school day: <b>${esc(fmtShort(nd))}</b> · ${colorWord(colorOf(nd))} Day</div>` : ""}`; }
   const title = cp.state === "in" ? cp.p.label : cp.state === "passing" ? "Passing Period" : "Before School";
@@ -906,7 +908,7 @@ async function refresh() {
     const t = state.wx.current.time, srv = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10), +t.slice(11, 13), +t.slice(14, 16));
     if (Math.abs(schoolTime() - srv) > 40 * 60_000) state.clockWarn = true;   // Pi clock is way off
   }
-  $("#status").textContent = (paused ? "paused · " : "") + (state.clockWarn ? `PI CLOCK IS WRONG — see README "Fixing the clock" · ` : "") + (state.errors ? `offline, showing saved data` : `updated ${fmt12(`${state.updated.getHours()}:${pad(state.updated.getMinutes())}`)}`);
+  $("#status").textContent = (paused ? "paused · " : "") + (!PREVIEW && !SHEET_OK ? `GOOGLE SHEET NOT LINKED · ` : "") + (state.clockWarn ? `PI CLOCK IS WRONG — see README "Fixing the clock" · ` : "") + (state.errors ? `offline, showing saved data` : `updated ${fmt12(`${state.updated.getHours()}:${pad(state.updated.getMinutes())}`)}`);
 }
 
 (async function start() {
