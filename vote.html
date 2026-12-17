@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hawks Poll</title>
+<style>
+  :root{--red:#c8102e;--bg:#0b0a0a;--panel:#191617;--line:#2d2627;--ink:#f7f5f2;--muted:#a8a3a3}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+  header{background:#000;border-bottom:4px solid var(--red);padding:14px 18px;display:flex;align-items:center;gap:10px}
+  header img{height:40px} header b{font-size:18px;letter-spacing:.08em}
+  main{flex:1;padding:24px 18px 40px;max-width:560px;width:100%;margin:0 auto}
+  .kick{color:var(--red);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 22px}
+  .choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);color:var(--ink);
+    border-radius:14px;padding:18px 16px;margin-bottom:12px;font-size:19px;font-weight:800;cursor:pointer;position:relative;overflow:hidden}
+  .choice:active{border-color:var(--red)}
+  .choice .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:17px;position:relative;z-index:1}
+  .choice span{position:relative;z-index:1}
+  .choice .n{margin-left:auto}
+  .choice i{position:absolute;inset:0 auto 0 0;background:#5a1320;z-index:0;transition:width .8s ease}
+  .choice.mine{border-color:var(--red)}
+  .msg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:17px;line-height:1.5}
+  .thanks{color:#5fd38d;font-weight:800;margin:4px 0 16px;font-size:18px}
+  .muted{color:var(--muted);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><img src="hawk.png" alt=""><b>HAWKS POLL</b></header>
+<main id="app"><div class="msg">Loading this week's poll…</div></main>
+<script src="firebase-config.js"></script>
+<script type="module" src="live.js"></script>
+<script>
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let poll = null, counts = [0, 0, 0, 0], stop = null, sending = false;
+const votedKey = id => "hawks-voted-" + id;
+const myVote = () => { try { const v = localStorage.getItem(votedKey(poll.pollId)); return v == null ? null : +v; } catch (e) { return null; } };
+
+function render() {
+  if (!poll || !poll.pollId) { app.innerHTML = `<div class="msg">There's no poll right now. Check back soon!</div>`; return; }
+  const mine = myVote(), closed = poll.open === false, showResults = mine != null || closed;
+  const total = counts.reduce((a, b) => a + b, 0), max = Math.max(1, ...counts);
+  app.innerHTML = `<div class="kick">Poll of the Week</div><h1>${esc(poll.question)}</h1>
+    ${mine != null ? `<div class="thanks">Thanks for voting!</div>` : closed ? `<div class="thanks" style="color:var(--muted)">Voting is closed.</div>` : ""}
+    ${poll.options.map((o, i) => `<button class="choice ${mine === i ? "mine" : ""}" data-i="${i}" ${showResults ? "disabled" : ""}>
+        ${showResults ? `<i style="width:${counts[i] / max * 100}%"></i>` : ""}
+        <div class="l">${String.fromCharCode(65 + i)}</div><span>${esc(o)}</span>${showResults ? `<span class="n">${counts[i]}</span>` : ""}</button>`).join("")}
+    <div class="muted">${showResults ? `${total} vote${total === 1 ? "" : "s"} so far · results update live` : "Tap your answer. One vote per phone."}</div>`;
+  if (!showResults) app.querySelectorAll(".choice").forEach(b => b.onclick = () => vote(+b.dataset.i));
+}
+async function vote(i) {
+  if (sending || myVote() != null) return; sending = true;
+  try { await window.LIVE.vote(poll.pollId, i); try { localStorage.setItem(votedKey(poll.pollId), i); } catch (e) {} }
+  catch (e) { alert("Your vote didn't go through. Check your connection and try again."); }
+  sending = false; render();
+}
+window.addEventListener("live-ready", () => {
+  const L = window.LIVE;
+  if (!L.enabled) { app.innerHTML = `<div class="msg">Voting isn't set up yet.</div>`; return; }
+  L.onPoll(p => {
+    poll = p; counts = [0, 0, 0, 0];
+    if (typeof stop === "function") stop();
+    if (p && p.pollId) stop = L.onVotes(p.pollId, c => { counts = c; render(); });
+    render();
+  });
+});
+</script>
+</body>
+</html>

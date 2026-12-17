@@ -50,15 +50,7 @@ window.DASH_CONFIG = {
     ],
   },
 
-  // ---------- Weekly poll ----------
-  // formUrl: the Google Form link students open (the QR code points here).
-  // responsesCsvUrl: the Form's linked response sheet, published to web as CSV (Form Responses 1 tab).
-  // The dashboard shows the newest question in the sheet and counts only votes since pollResetDay.
-  poll: {
-    formUrl: "",
-    responsesCsvUrl: "",
-    pollResetDay: 1,          // 0 = Sunday, 1 = Monday ...
-  },
+  // Weekly poll: now run from the admin page (admin.html), stored in Firebase.
 
   // ---------- Weather & snow (free Open-Meteo data, no key needed) ----------
   town: { name: "Bozeman", lat: 45.677, lon: -111.0429 },
@@ -69,15 +61,7 @@ window.DASH_CONFIG = {
     { name: "Discovery",          lat: 46.2496, lon: -113.2378, elevM: 2200 },
   ],
 
-  // ---------- Rotation ----------
-  // Order of screens: "now", "classes", "conditions", "poll".
-  // (Older screens still available: "today", "weather", "snow", "class-each".)
-  slides: ["now", "classes", "conditions", "poll"],
-  secondsPerSlide: 15,           // default for each screen
-  slideSeconds: { now: 15, conditions: 15, poll: 15 },   // "classes" times itself from classCardSeconds
-  classCardSeconds: 5,           // how long each class card stays open
+  // Which screens show, timing, school/after hours and screen on/off times
+  // are set on the admin page (admin.html).
   refreshMinutes: 10,          // how often to re-read the sheet and weather
-
-  // Outside these hours (and on weekends if weekdaysOnly) the screen goes dark with a small clock.
-  activeHours: { start: "07:00", end: "17:30", weekdaysOnly: true },
 };

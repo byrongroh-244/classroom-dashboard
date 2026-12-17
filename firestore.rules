@@ -1,0 +1,21 @@
+rules_version = '2';
+// Paste this into Firebase console → Firestore Database → Rules, then click Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Dashboard settings + this week's poll. No password yet: anyone with the admin page can edit.
+    match /dashboard/{docId} {
+      allow read: if true;
+      allow write: if docId in ['settings', 'poll'] && request.resource.data.size() < 80;
+    }
+    // Votes: anyone can add one valid vote; nobody can change or delete votes from a browser.
+    match /votes/{voteId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['pollId', 'choice', 't'])
+        && request.resource.data.pollId is string && request.resource.data.pollId.size() < 40
+        && request.resource.data.choice is int
+        && request.resource.data.choice >= 0 && request.resource.data.choice < 4
+        && request.resource.data.t == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

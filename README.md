@@ -65,6 +65,18 @@ You need: the Pi 400 running **Raspberry Pi OS with desktop**, connected to the 
 
 **Night mode:** from 5:30 pm to 7:00 am and on weekends, the screen goes black with a small clock. To change those hours, edit `activeHours` in `config.js`.
 
+## Admin page, weekly poll and settings
+- **Admin page:** https://byrongroh-244.github.io/classroom-dashboard/admin.html
+  - Poll of the Week: type a question and 2–4 choices. **Start new poll** resets votes to zero; **Save changes** keeps them.
+  - What shows when: checklists of screens for **school hours** and **after hours**.
+  - Hours: school hours, screen on/off times, weekends off.
+  - Announcement: a full screen of your own text (tick "Announcement" to show it).
+  - Display: seconds per screen, seconds per class card, snow glow, clock seconds.
+  - Changes reach the dashboard within a few seconds.
+- **Voting page:** https://byrongroh-244.github.io/classroom-dashboard/vote.html (the dashboard's QR code opens it). One vote per phone per poll; results update live.
+- Settings, the poll and votes are stored in **Firebase** (`firebase-config.js`, rules in `firestore.rules`).
+- There's no password on the admin page yet, so anyone who knows the address can change these settings.
+
 ## Changing things later
 Everything is in `config.js` (edit it on GitHub):
 - the rotation order and seconds per screen

@@ -161,6 +161,12 @@
   .hawk-wm{position:absolute;right:-6%;bottom:-10%;height:88%;opacity:.16;pointer-events:none;z-index:0}
   .nowday>*:not(.hawk-wm){position:relative;z-index:1}
   .dayblock.red .hawk-wm{opacity:.22;filter:grayscale(1) brightness(1.6)}
+  /* ===== ANNOUNCEMENT ===== */
+  .announce{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--u)*3);
+    background:linear-gradient(160deg,var(--red),var(--red-deep));border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*5);position:relative;overflow:hidden}
+  .an-hawk{position:absolute;right:-8%;bottom:-8%;height:60%;opacity:.18;filter:grayscale(1) brightness(1.6)}
+  .an-title{font-size:calc(var(--u)*7);font-weight:900;line-height:1;position:relative;letter-spacing:-.01em}
+  .an-text{font-size:calc(var(--u)*4);font-weight:700;line-height:1.25;position:relative;max-width:90%}
   /* ===== RIGHT NOW ===== */
   .nowgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*2.2);height:100%;min-height:0}
   .nowday{grid-row:1 / span 2;min-height:0;overflow:hidden}
@@ -357,10 +363,14 @@
 // Private links are handed in by the Pi's startup script (in the page address), so they never live on GitHub.
 (() => { const q = new URLSearchParams(location.search), C = window.DASH_CONFIG;
   if (/\/d\/e\//.test(q.get("sheet") || "")) C.sheetPublishedUrl = q.get("sheet");   // only a real published link
+  C.poll = C.poll || {};
   if (q.get("form")) C.poll.formUrl = q.get("form");
   if (q.get("votes")) C.poll.responsesCsvUrl = q.get("votes"); })();
 </script>
 <script src="qrcode.js"></script>
+<script src="settings-defaults.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="live.js"></script>
 <script>window.PREVIEW_DATA = window.PREVIEW_DATA || null;</script>
 <script src="preview-data.js" onerror="void 0"></script>
 <script>
@@ -368,6 +378,12 @@
 const C = window.DASH_CONFIG;
 const $ = (s, el = document) => el.querySelector(s);
 const params = new URLSearchParams(location.search);
+
+/* ============ admin settings (from Firebase; last copy kept on this computer) ============ */
+const D0 = window.DEFAULT_SETTINGS;
+function mergeSettings(x) { x = x || {}; return { ...D0, ...x, screensSchool: { ...D0.screensSchool, ...(x.screensSchool || {}) }, screensAfter: { ...D0.screensAfter, ...(x.screensAfter || {}) } }; }
+let S = mergeSettings((() => { try { return JSON.parse(localStorage.getItem("hawks-settings")); } catch (e) { return null; } })());
+const live = { poll: null, counts: [0, 0, 0, 0], stopVotes: null };
 
 /* ============ dates ============ */
 const pad = n => String(n).padStart(2, "0");
@@ -574,12 +590,13 @@ async function loadWeather() {
 /* ============ poll ============ */
 async function loadPoll() {
   if (PREVIEW) { state.poll = window.PREVIEW_DATA.poll; return; }
+  C.poll = C.poll || {};
   if (!C.poll.responsesCsvUrl) { state.poll = C.poll.formUrl ? { question: "This week's poll", counts: [], total: 0 } : null; return; }
   const t = await getText(C.poll.responsesCsvUrl, "poll");
   if (!t) { state.poll = null; return; }
   const rows = parseCSV(t), head = rows[0] || [];
   let col = head.length - 1; while (col > 0 && !head[col]) col--;
-  const start = (() => { const d = now(); d.setHours(0, 0, 0, 0); while (d.getDay() !== C.poll.pollResetDay) d.setDate(d.getDate() - 1); return d; })();
+  const start = (() => { const d = now(); d.setHours(0, 0, 0, 0); while (d.getDay() !== (C.poll.pollResetDay ?? 1)) d.setDate(d.getDate() - 1); return d; })();
   const counts = {};
   for (const r of rows.slice(1)) {
     const v = r[col]; if (!v) continue;
@@ -701,6 +718,22 @@ function qrSvg(url) {
   return qrCache.svg;
 }
 function slidePoll() {
+  if (window.LIVE && window.LIVE.enabled && !PREVIEW) {
+    const lp = live.poll; if (!lp || !lp.pollId || !(lp.options || []).length) return null;
+    const total = live.counts.reduce((a, b) => a + b, 0), max = Math.max(1, ...live.counts);
+    const lead = Math.max(...live.counts);
+    const opts = lp.options.map((o, i) => `<div class="opt ${total && live.counts[i] === lead ? "lead" : ""}"><i style="width:${live.counts[i] / max * 100}%"></i><span>${String.fromCharCode(65 + i)}. ${esc(o)}</span><span class="num">${live.counts[i]}</span></div>`).join("");
+    const voteUrl = new URL("vote.html", location.href.split("?")[0]).href;
+    return { html: `<div class="poll"><div><div class="kicker">Poll of the Week</div><div class="pq" style="margin-top:calc(var(--u)*1.4)">${esc(lp.question)}</div>
+        <div class="opts" data-live="opts">${opts}</div>
+        <div class="sub" style="margin-top:calc(var(--u)*1.6)" data-live="total">${total} vote${total === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}</div></div>
+      ${lp.open === false ? "" : `<div class="qrbox"><div class="qr">${qrSvg(voteUrl)}</div><div class="scanvote">Scan to vote</div></div>`}</div>`,
+      live(el) {   // bars move as votes come in
+        const t = live.counts.reduce((a, b) => a + b, 0), mx = Math.max(1, ...live.counts), ld = Math.max(...live.counts);
+        el.querySelectorAll(".opt").forEach((r, i) => { r.querySelector("i").style.width = (live.counts[i] / mx * 100) + "%"; r.querySelector(".num").textContent = live.counts[i]; r.classList.toggle("lead", t > 0 && live.counts[i] === ld); });
+        const tt = el.querySelector('[data-live="total"]'); if (tt) tt.textContent = `${t} vote${t === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}`;
+      } };
+  }
   const p = state.poll, url = PREVIEW ? (window.PREVIEW_DATA.formUrl) : C.poll.formUrl;
   if (!p || !url) return null;
   const max = Math.max(1, ...p.counts.map(x => x[1]));
@@ -709,6 +742,14 @@ function slidePoll() {
       <div class="opts">${opts || `<div class="empty">No votes yet. Be the first!</div>`}</div>
       <div class="sub" style="margin-top:calc(var(--u)*1.6)">${p.total} vote${p.total === 1 ? "" : "s"} this week</div></div>
     <div class="qrbox"><div class="qr">${qrSvg(url)}</div><div class="scanvote">Scan to vote</div></div></div>`;
+}
+
+/* ============ announcement ============ */
+function slideAnnounce() {
+  if (!S.announceTitle && !S.announceText) return null;
+  return `<div class="announce"><img src="hawk.png" alt="" class="an-hawk">
+    ${S.announceTitle ? `<div class="an-title">${esc(S.announceTitle)}</div>` : ""}
+    ${S.announceText ? `<div class="an-text">${esc(S.announceText).replace(/\n/g, "<br>")}</div>` : ""}</div>`;
 }
 
 /* ============ bell schedule ============ */
@@ -769,7 +810,7 @@ function slideNow() {
   </div>`, live(el) {
       const d = now(); let h = d.getHours() % 12 || 12;
       const set = (sel, html) => { const x = el.querySelector(sel); if (x && x._h !== html) { x.innerHTML = html; x._h = html; } };
-      set('[data-live="clock"]', `${h}:${pad(d.getMinutes())}<small>:${pad(d.getSeconds())}</small>`);
+      set('[data-live="clock"]', `${h}:${pad(d.getMinutes())}${S.clockSeconds ? `<small>:${pad(d.getSeconds())}</small>` : ""}`);
       set('[data-live="list"]', dayListHTML());
       const np = el.querySelector('[data-live="now"]');
       if (np) {   // rebuild the panel only when the period changes; otherwise just update the countdown text + bar
@@ -786,7 +827,7 @@ function meetingsUntil(cls, from, to) { let n = 0; for (let k = addDays(from, 1)
 function classCard(cls, period, date, isToday) {
   const v = classView(cls), k = todayKey();
   const real = cls.lessons.filter(l => !l.isSpecial || l.isTest).map(l => ({ ...l, when: classDate(cls, l) }));
-  const lesson = real.find(l => l.when === date);
+  const lesson = date ? real.find(l => l.when === date) : real.find(l => l.when >= k);
   const before = real.filter(l => l.when < k && l.assignment && !l.isTest);
   const hw = before[before.length - 1];
   let test = "";
@@ -795,7 +836,7 @@ function classCard(cls, period, date, isToday) {
     test = `<div class="cc-test"><div class="n num" ${dd === 0 ? 'style="font-size:calc(var(--u)*4.4)"' : ""}>${dd === 0 ? "TODAY" : dd}${dd > 0 ? `<small>day${dd === 1 ? "" : "s"}</small>` : ""}</div>
       <div class="w">${esc(v.test.section)}<span>${esc(fmtLong(v.test.when))}${dd > 0 ? ` · ${mt} class${mt === 1 ? "" : "es"} away` : ""}</span></div></div>`;
   }
-  const lessonLabel = isToday ? "Today's lesson" : `Next class · ${fmtShort(date)}`;
+  const lessonLabel = isToday ? "Today's lesson" : date ? `Next class · ${fmtShort(date)}` : "Next class";
   return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em;margin-right:.6em">${colorWord(cls.color)}</span>${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div>
       <div class="cc-mod">${esc(v.module)}</div></div>
     <div class="cc-sec"><b>${esc(lessonLabel)}</b>${lesson ? `<div class="cc-big"><em>${esc(lesson.section)}</em> ${esc(lesson.topic && lesson.topic !== lesson.section ? lesson.topic : "")}</div>` : `<div class="cc-big muted">No new lesson</div>`}</div>
@@ -831,7 +872,7 @@ function slideClasses() {
       return `<div class="crow" data-i="${items.length - 1}"><div class="cr-per">${esc(p.label)}<small class="num">${fmt12(p.start)}–${fmt12(p.end)}</small></div>
         <div class="cr-name">${esc(p.cls)}</div>${dd != null ? `<div class="cr-chip">${dd === 0 ? "Test today" : `Test in ${dd}d`}</div>` : ""}</div>`;
     }).join("") + `</div>`).join("");
-  const HOLD = (C.classCardSeconds || 5) * 1000;
+  const HOLD = (S.classCardSeconds || 5) * 1000;
   return { html: `<div class="classes">
       <div class="clist"><div class="kicker">Classes in Room</div><div class="crows"><div class="scan"></div>${html}</div></div>
       <div class="ccard"></div></div>`,
@@ -869,14 +910,14 @@ function slideConditions() {
   const w = state.wx, S = state.snow;
   if ((!w || !w.current) && !S) return null;
   const f = x => (Math.round((x || 0) * 10) / 10).toFixed(1).replace(/\.0$/, "");
-  const force = params.has("snowing");
+  const force = params.has("snowing"), glow = S.snowGlow !== false;
   let townHTML;
   if (!w || !w.current || !w.daily) {
     townHTML = `<div class="cond-town panel"><div><div class="kicker">${esc(C.town.name)} now</div><div class="ct-cond" style="margin-top:calc(var(--u)*1)">Weather is unavailable right now</div><div class="ct-meta">Trying again in a minute</div></div></div>`;
   } else {
   const [ic, txt] = WMO(w.current.weather_code), D = w.daily;
   const days = D.time.slice(1, 5).map((t, i) => `<div class="mini"><span>${DOW[fromKey(t).getDay()].slice(0, 3)}</span><i>${WMO(D.weather_code[i + 1])[0]}</i><b class="num">${Math.round(D.temperature_2m_max[i + 1])}°</b><em class="num">${Math.round(D.temperature_2m_min[i + 1])}°</em></div>`).join("");
-  townHTML = `<div class="cond-town panel ${isSnowCode(w.current.weather_code) || force ? "snowing-town" : ""}">
+  townHTML = `<div class="cond-town panel ${(glow && isSnowCode(w.current.weather_code)) || force ? "snowing-town" : ""}">
       <div class="ct-main"><div class="ct-icon">${ic}</div><div class="ct-txt"><div class="kicker">${esc(C.town.name)} now</div>
         <div class="ct-temp num">${Math.round(w.current.temperature_2m)}°</div><div class="ct-cond">${txt}</div>
         <div class="ct-meta num">H ${Math.round(D.temperature_2m_max[0])}° · L ${Math.round(D.temperature_2m_min[0])}° · Feels ${Math.round(w.current.apparent_temperature)}° · Wind ${Math.round(w.current.wind_speed_10m)} mph</div></div></div>
@@ -886,7 +927,7 @@ function slideConditions() {
     const s = S[i]; if (!s || !s.daily) return "";
     const sf = s.daily.snowfall_sum, past = (sf[1] || 0) + (sf[2] || 0);
     const fsum = (sf[3] || 0) + (sf[4] || 0) + (sf[5] || 0);
-    const snowing = force || isSnowCode(s.current.weather_code);
+    const snowing = force || (glow && isSnowCode(s.current.weather_code));
     const top = Math.max(2, ...sf.slice(3, 6).map(x => x || 0));          // scale: tallest day (at least 2")
     const bars = s.daily.time.slice(3, 6).map((t, j) => `<div class="sb"><span class="num">${f(sf[3 + j])}"</span><div class="sb-track"><b style="height:${Math.max(4, (sf[3 + j] || 0) / top * 100).toFixed(0)}%"></b></div><em>${DOW[fromKey(t).getDay()].slice(0, 3)}</em></div>`).join("");
     return `<div class="rt ${snowing ? "snowing" : ""}"><div class="rt-in">
@@ -904,12 +945,11 @@ function slideConditions() {
 /* ============ rotation ============ */
 let order = [], idx = 0, timer = null, paused = false, slideTimers = [], liveFn = null, curSeconds = 14;
 function buildOrder() {
-  order = [];
-  const map = { now: slideNow, classes: slideClasses, conditions: slideConditions, poll: slidePoll, today: slideToday, weather: slideWeather, snow: slideSnow };
-  for (const s of C.slides) {
-    if (s === "class-each") C.classes.forEach((c, i) => order.push({ id: "class" + i, fn: () => slideClass(state.classes[i]) }));
-    else if (map[s]) order.push({ id: s, fn: map[s] });
-  }
+  const map = { now: slideNow, classes: slideClasses, conditions: slideConditions, poll: slidePoll, announce: slideAnnounce };
+  const on = screenMode() === "school" ? S.screensSchool : S.screensAfter;
+  order = ["now", "classes", "conditions", "poll", "announce"].filter(k => on[k]).map(k => ({ id: k, fn: map[k] }));
+  if (!order.length) order = [{ id: "now", fn: slideNow }];
+  const dots = document.getElementById("dots"); if (dots) dots.innerHTML = order.map((_, x) => `<i class="${x === idx ? "on" : ""}"></i>`).join("");
 }
 function show(i) {
   const stage = $("#stage");
@@ -926,7 +966,7 @@ function show(i) {
       liveFn = out.live ? () => out.live(el) : null; if (liveFn) liveFn();
       requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("on"); if (out.mount) out.mount(el, slideTimers); }));
       [...stage.children].slice(0, -1).forEach(old => { old.classList.remove("on"); setTimeout(() => old.remove(), 1000); });
-      curSeconds = out.seconds || (C.slideSeconds && C.slideSeconds[o.id]) || C.secondsPerSlide || 14;
+      curSeconds = out.seconds || S.secondsPerSlide || 15;
       $("#dots").innerHTML = order.map((_, x) => `<i class="${x === idx ? "on" : ""}"></i>`).join("");
       const bar = $("#bar b"); bar.style.transition = "none"; bar.style.transform = "scaleX(0)"; bar.getBoundingClientRect();
       if (!paused) requestAnimationFrame(() => { bar.style.transition = `transform ${curSeconds}s linear`; bar.style.transform = "scaleX(1)"; });
@@ -943,11 +983,19 @@ document.addEventListener("keydown", e => {         // Pi 400 keyboard: ← → 
   else if (e.key === " ") { paused = !paused; $("#status").textContent = paused ? "paused" : ""; show(idx); schedule(); }
 });
 
+// "school" = school hours on a Red/Black day · "after" = any other time the screen is on · "off" = dark
+function screenMode() {
+  const d = now(), m = d.getHours() * 60 + d.getMinutes(), wk = d.getDay() === 0 || d.getDay() === 6;
+  if (!PREVIEW && ((S.weekendsOff && wk) || m < hm(S.screenOn || "00:00") || m >= hm(S.screenOff || "23:59"))) return "off";
+  if (colorOf(keyOf(d)) && m >= hm(S.schoolStart) && m < hm(S.schoolEnd)) return "school";
+  return "after";
+}
+let lastMode = null;
 function nightCheck() {
-  const a = C.activeHours; if (!a || PREVIEW) return;
-  const d = now(), m = d.getHours() * 60 + d.getMinutes();
-  const off = (a.weekdaysOnly && (d.getDay() === 0 || d.getDay() === 6)) || m < hm(a.start) || m >= hm(a.end);
-  $("#night").style.display = off ? "flex" : "none";
+  const mode = screenMode();
+  $("#night").style.display = mode === "off" ? "flex" : "none";
+  if (lastMode && mode !== lastMode && mode !== "off") { buildOrder(); show(0); schedule(); }   // switch screen lists at the bell
+  lastMode = mode;
 }
 
 async function refresh() {
@@ -965,8 +1013,18 @@ async function refresh() {
 
 (async function start() {
   if (PREVIEW) { $("#preview").style.display = "block"; document.body.style.cursor = "default"; }
+  const hookLive = () => {
+    const L = window.LIVE; if (!L || !L.enabled || PREVIEW) return;
+    L.onSettings(x => { if (!x) return; S = mergeSettings(x); try { localStorage.setItem("hawks-settings", JSON.stringify(x)); } catch (e) {} buildOrder(); nightCheck(); });
+    L.onPoll(p => {
+      live.poll = p; live.counts = [0, 0, 0, 0];
+      if (typeof live.stopVotes === "function") live.stopVotes();
+      if (p && p.pollId) live.stopVotes = L.onVotes(p.pollId, c => { live.counts = c; if (order[idx] && order[idx].id === "poll" && liveFn) liveFn(); });
+    });
+  };
+  if (window.LIVE) hookLive(); else window.addEventListener("live-ready", hookLive);
   buildOrder(); renderTop();
-  await refresh(); renderTop();
+  await refresh(); renderTop(); buildOrder(); lastMode = screenMode();
   show(0); schedule();
   setInterval(() => { renderTop(); nightCheck(); }, 10_000); nightCheck();
   setInterval(async () => { await refresh(); renderTop(); }, C.refreshMinutes * 60_000);
