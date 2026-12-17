@@ -1,27 +1,23 @@
-// Live data layer: settings, weekly poll and votes, stored in Firebase (Firestore).
+// Live data layer: settings, weekly poll and votes, stored in Firebase Realtime Database.
 // Used by the dashboard (index.html), the admin page and the voting page.
 // window.LIVE = { enabled, onSettings(cb), onPoll(cb), onVotes(pollId, cb), saveSettings(obj), savePoll(obj), vote(pollId, choice) }
 const cfg = window.FIREBASE_CONFIG;
 const listeners = (k) => (window.__liveL ||= {})[k] ||= [];
 
-async function firebaseLive() {
+async function firebaseLive() {   // Firebase Realtime Database (free Spark plan)
   const V = "10.12.2";
   const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-  const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-  const db = fs.getFirestore(initializeApp(cfg));
-  const sub = (ref, cb) => fs.onSnapshot(ref, s => cb(s.exists() ? s.data() : null), e => console.warn("live:", e.message));
+  const rd = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+  const db = rd.getDatabase(initializeApp(cfg));
+  const sub = (path, cb) => rd.onValue(rd.ref(db, path), s => cb(s.val()), e => console.warn("live:", e.message));
   return {
     enabled: true,
-    onSettings: cb => sub(fs.doc(db, "dashboard", "settings"), cb),
-    onPoll: cb => sub(fs.doc(db, "dashboard", "poll"), cb),
-    onVotes(pollId, cb) {
-      const q = fs.query(fs.collection(db, "votes"), fs.where("pollId", "==", pollId));
-      return fs.onSnapshot(q, s => { const c = [0, 0, 0, 0]; s.forEach(d => { const x = d.data().choice; if (x >= 0 && x < 4) c[x]++; }); cb(c); },
-        e => console.warn("live votes:", e.message));
-    },
-    saveSettings: obj => fs.setDoc(fs.doc(db, "dashboard", "settings"), { ...obj, updated: Date.now() }),
-    savePoll: obj => fs.setDoc(fs.doc(db, "dashboard", "poll"), { ...obj, updated: Date.now() }),
-    vote: (pollId, choice) => fs.addDoc(fs.collection(db, "votes"), { pollId, choice, t: fs.serverTimestamp() }),
+    onSettings: cb => sub("dashboard/settings", cb),
+    onPoll: cb => sub("dashboard/poll", cb),
+    onVotes: (pollId, cb) => sub("votes/" + pollId, v => { const c = [0, 0, 0, 0]; Object.values(v || {}).forEach(x => { if (x && x.c >= 0 && x.c < 4) c[x.c]++; }); cb(c); }),
+    saveSettings: obj => rd.set(rd.ref(db, "dashboard/settings"), { ...obj, updated: Date.now() }),
+    savePoll: obj => rd.set(rd.ref(db, "dashboard/poll"), { ...obj, updated: Date.now() }),
+    vote: (pollId, choice) => rd.push(rd.ref(db, "votes/" + pollId), { c: choice, t: rd.serverTimestamp() }),
   };
 }
 

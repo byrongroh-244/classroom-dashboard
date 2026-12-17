@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "dashboard": {
+      ".read": true,
+      "settings": { ".write": true },
+      "poll": { ".write": true }
+    },
+    "votes": {
+      ".read": true,
+      "$pollId": {
+        "$voteId": {
+          ".write": "!data.exists() && $pollId.length < 40",
+          ".validate": "newData.hasChildren(['c', 't']) && newData.child('t').val() === now",
+          "c": { ".validate": "newData.isNumber() && (newData.val() === 0 || newData.val() === 1 || newData.val() === 2 || newData.val() === 3)" },
+          "t": { ".validate": true },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

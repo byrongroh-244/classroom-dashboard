@@ -74,7 +74,7 @@ You need: the Pi 400 running **Raspberry Pi OS with desktop**, connected to the 
   - Display: seconds per screen, seconds per class card, snow glow, clock seconds.
   - Changes reach the dashboard within a few seconds.
 - **Voting page:** https://byrongroh-244.github.io/classroom-dashboard/vote.html (the dashboard's QR code opens it). One vote per phone per poll; results update live.
-- Settings, the poll and votes are stored in **Firebase** (`firebase-config.js`, rules in `firestore.rules`).
+- Settings, the poll and votes are stored in **Firebase Realtime Database** on the free Spark plan (`firebase-config.js`; security rules in `database.rules.json`).
 - There's no password on the admin page yet, so anyone who knows the address can change these settings.
 
 ## Changing things later
