@@ -28,6 +28,7 @@ function localLive() {
   const subs = { settings: [], poll: [], votes: [] };
   const fire = k => { if (k === "settings") subs.settings.forEach(cb => cb(get("settings"))); if (k === "poll") subs.poll.forEach(cb => cb(get("poll"))); if (k === "votes") subs.votes.forEach(f => f()); };
   bc.onmessage = e => fire(e.data);
+  window.addEventListener("storage", e => { if (e.key && e.key.startsWith("live:")) fire(e.key.slice(5)); });
   return {
     enabled: true, local: true,
     onSettings: cb => { subs.settings.push(cb); cb(get("settings")); },
