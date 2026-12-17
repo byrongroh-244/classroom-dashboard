@@ -227,6 +227,17 @@
   .cgroup{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
   .cg-head{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.6)}
   .cg-when{font-size:calc(var(--u)*2);font-weight:800;color:var(--muted)}
+  .hw-box{border-radius:calc(var(--u)*1.2);background:#0f0d0e;border:2px solid var(--line);padding:calc(var(--u)*2) calc(var(--u)*2.4)}
+  .hw-box b{display:block;font-size:calc(var(--u)*1.8);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:calc(var(--u)*.8)}
+  .hw-box.due{border-color:#fff;background:#000;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .hw-box.due b{color:#fff}
+  .hw-big{font-size:calc(var(--u)*4);font-weight:900;line-height:1.12}
+  .hw-big em{font-style:normal;color:var(--gold)}
+  .hw-huge{font-size:calc(var(--u)*6);font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+  .cc-test.none{background:#2d2627;color:var(--muted)}
+  .ccard{display:none}.ccard.open{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto}
+  .cc-body{display:flex;flex-direction:column;gap:calc(var(--u)*1.8);min-height:0;overflow:hidden}
+  .ccard .cc-test{margin-top:0}
   /* ===== CONDITIONS ===== */
   .snownow{color:var(--ice);font-weight:900;text-transform:uppercase;letter-spacing:.06em}
   .rt-top{flex-wrap:nowrap!important}.rt h3{min-width:0}
@@ -291,6 +302,10 @@
   @keyframes badge{0%,100%{opacity:1}50%{opacity:.55}}
   .cond-town.snowing-town{background:var(--panel)}
 
+  @media (orientation: landscape){ .ccard{inset:1% 0!important;padding:calc(var(--u)*2.2) calc(var(--u)*2.8)!important;gap:calc(var(--u)*1.4)!important}
+    .ccard .cc-name{font-size:calc(var(--u)*4.6)} .ccard .cc-head{padding-bottom:calc(var(--u)*1.2)}
+    .ccard .cc-test{padding:calc(var(--u)*1.2) calc(var(--u)*2.2)} .ccard .cc-test .n{font-size:calc(var(--u)*4.6)} .ccard .cc-test .w{font-size:calc(var(--u)*2.6)}
+    .hw-huge{font-size:calc(var(--u)*5)} .hw-big{font-size:calc(var(--u)*3.2)} .hw-box{padding:calc(var(--u)*1.4) calc(var(--u)*2)} .cc-body{gap:calc(var(--u)*1.2);flex-direction:row} .cc-body>.hw-box{flex:1;min-width:0} }
   @media (orientation: landscape){ .rt .row{font-size:calc(var(--u)*1.4)} .sb-track{height:calc(var(--u)*3)} .rt .val{font-size:calc(var(--u)*3.4)} .rt-in{gap:calc(var(--u)*.55)!important} }
   /* ---------- PORTRAIT (screen rotated vertical) ---------- */
   @media (orientation: portrait){
@@ -824,25 +839,38 @@ function slideNow() {
 
 /* ============ today's classes (animated) ============ */
 function meetingsUntil(cls, from, to) { let n = 0; for (let k = addDays(from, 1); k <= to; k = addDays(k, 1)) if (colorOf(k) === cls.color) n++; return n; }
+// Class card. Two versions, kept deliberately simple:
+//  · In session (school hours, class meets today): today's lesson, homework due today, days to the test.
+//  · Otherwise (after hours, or the class isn't meeting today): what's due next class, days to the test.
 function classCard(cls, period, date, isToday) {
   const v = classView(cls), k = todayKey();
-  const real = cls.lessons.filter(l => !l.isSpecial || l.isTest).map(l => ({ ...l, when: classDate(cls, l) }));
-  const lesson = date ? real.find(l => l.when === date) : real.find(l => l.when >= k);
-  const before = real.filter(l => l.when < k && l.assignment && !l.isTest);
-  const hw = before[before.length - 1];
-  let test = "";
-  if (v.test) {
-    const dd = daysBetween(k, v.test.when), mt = meetingsUntil(cls, k, v.test.when);
-    test = `<div class="cc-test"><div class="n num" ${dd === 0 ? 'style="font-size:calc(var(--u)*4.4)"' : ""}>${dd === 0 ? "TODAY" : dd}${dd > 0 ? `<small>day${dd === 1 ? "" : "s"}</small>` : ""}</div>
-      <div class="w">${esc(v.test.section)}<span>${esc(fmtLong(v.test.when))}${dd > 0 ? ` · ${mt} class${mt === 1 ? "" : "es"} away` : ""}</span></div></div>`;
+  const inSession = isToday && screenMode() === "school";
+  const real = cls.lessons.filter(l => !l.isSpecial || l.isTest).map(l => ({ ...l, when: classDate(cls, l) })).sort((a, b) => a.when < b.when ? -1 : 1);
+  const hwText = l => l && l.assignment && !l.isTest ? esc(l.assignment) : "";
+  let body;
+  if (inSession) {
+    const lesson = real.find(l => l.when === k);
+    const prev = real.filter(l => l.when < k).pop();            // homework from last class is due today
+    body = `<div class="hw-box lesson"><b>Today's lesson</b><div class="hw-big">${lesson ? `<em>${esc(lesson.section)}</em> ${esc(lesson.topic && lesson.topic !== lesson.section ? lesson.topic : "")}` : `<span class="muted">No new lesson</span>`}</div></div>
+      <div class="hw-box"><b>Due today</b><div class="hw-big">${hwText(prev) || `<span class="muted">Nothing due</span>`}</div></div>`;
+  } else {
+    const last = real.filter(l => l.when <= k).pop();          // the newest homework is due at the next class
+    const nextDay = date && !isToday ? date : real.find(l => l.when > k)?.when;
+    body = `<div class="hw-box due"><b>Due next class${nextDay ? ` · ${esc(fmtShort(nextDay))}` : ""}</b><div class="hw-huge">${hwText(last) || `<span class="muted">Nothing due</span>`}</div></div>`;
   }
-  const lessonLabel = isToday ? "Today's lesson" : date ? `Next class · ${fmtShort(date)}` : "Next class";
-  return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em;margin-right:.6em">${colorWord(cls.color)}</span>${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div>
-      <div class="cc-mod">${esc(v.module)}</div></div>
-    <div class="cc-sec"><b>${esc(lessonLabel)}</b>${lesson ? `<div class="cc-big"><em>${esc(lesson.section)}</em> ${esc(lesson.topic && lesson.topic !== lesson.section ? lesson.topic : "")}</div>` : `<div class="cc-big muted">No new lesson</div>`}</div>
-    <div class="cc-sec"><b>Previous homework</b><div class="cc-mid">${hw ? `${esc(hw.assignment)} <span class="muted">· from ${esc(fmtShort(hw.when))}</span>` : `<span class="muted">None posted</span>`}</div></div>
-    ${test || `<div class="cc-sec"><b>Next test</b><div class="cc-mid muted">Nothing on the calendar</div></div>`}`;
+  // next test: one later today only counts until that class is over
+  const mins = now().getHours() * 60 + now().getMinutes();
+  const nt = real.find(l => l.isTest && (l.when > k || (l.when === k && mins < hm(period.end))));
+  let test;
+  if (nt) {
+    const dd = daysBetween(k, nt.when);
+    test = `<div class="cc-test"><div class="n num" ${dd === 0 ? 'style="font-size:calc(var(--u)*4.4)"' : ""}>${dd === 0 ? "TODAY" : dd}${dd > 0 ? `<small>day${dd === 1 ? "" : "s"}</small>` : ""}</div>
+      <div class="w">${dd === 0 ? "Test today" : "until the next test"}<span>${esc(nt.section)} · ${esc(fmtShort(nt.when))}</span></div></div>`;
+  } else test = `<div class="cc-test none"><div class="w">No test scheduled</div></div>`;
+  return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em;margin-right:.6em">${colorWord(cls.color)}</span>${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div></div>
+    <div class="cc-body">${body}</div>${test}`;
 }
+
 // Both Red and Black classes, every day (today's color first). Back-to-back blocks of the same class are merged.
 function classGroups() {
   const k = todayKey(), today = colorOf(k);
@@ -867,7 +895,9 @@ function slideClasses() {
   const html = groups.map(g => `<div class="cgroup"><div class="cg-head"><span class="pill ${g.color}">${colorWord(g.color)} Day</span><span class="cg-when">${g.isToday ? "Today" : g.date ? esc(fmtShort(g.date)) : ""}</span></div>` +
     g.blocks.map(p => {
       const cls = state.classes.find(c => c.name === p.cls); const v = cls ? classView(cls) : null;
-      const dd = v && v.test ? daysBetween(k, v.test.when) : null;
+      const mins = now().getHours() * 60 + now().getMinutes();
+      const nt = cls ? cls.lessons.filter(l => l.isTest).map(l => ({ ...l, when: classDate(cls, l) })).sort((a, b) => a.when < b.when ? -1 : 1).find(l => l.when > k || (l.when === k && mins < hm(p.end))) : null;
+      const dd = nt ? daysBetween(k, nt.when) : null;
       items.push({ p, cls, g });
       return `<div class="crow" data-i="${items.length - 1}"><div class="cr-per">${esc(p.label)}<small class="num">${fmt12(p.start)}–${fmt12(p.end)}</small></div>
         <div class="cr-name">${esc(p.cls)}</div>${dd != null ? `<div class="cr-chip">${dd === 0 ? "Test today" : `Test in ${dd}d`}</div>` : ""}</div>`;
