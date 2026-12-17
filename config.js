@@ -8,7 +8,7 @@ window.DASH_CONFIG = {
 
   // Shown in the top-left corner of every screen.
   school: "BOZEMAN HAWKS",
-  title: "Math",
+  subtitle: "",          // optional small red line under the school name
 
   // ---------- Your "Math Calendar 26/27" Google Sheet ----------
   // Published (File > Share > Publish to web, Entire document, CSV) on Dec 17, 2026.
@@ -75,7 +75,7 @@ window.DASH_CONFIG = {
   slides: ["now", "classes", "conditions", "poll"],
   secondsPerSlide: 15,           // default for each screen
   slideSeconds: { now: 15, conditions: 15, poll: 15 },   // "classes" times itself from classCardSeconds
-  classCardSeconds: 6,           // how long each class card stays open
+  classCardSeconds: 5,           // how long each class card stays open
   refreshMinutes: 10,          // how often to re-read the sheet and weather
 
   // Outside these hours (and on weekends if weekdaysOnly) the screen goes dark with a small clock.

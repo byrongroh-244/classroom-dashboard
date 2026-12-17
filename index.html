@@ -185,14 +185,14 @@
   .classes{position:relative;height:100%}
   .clist{height:100%;display:flex;flex-direction:column;gap:calc(var(--u)*2);transition:opacity .5s, transform .5s;will-change:opacity,transform}
   .clist.blur{opacity:.18;transform:scale(.97)}
-  .crows{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*1.8);flex:1;justify-content:center}
+  .crows{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2.4);flex:1;align-content:center}
   .crow{position:relative;z-index:1;display:grid;grid-template-columns:calc(var(--u)*16) 1fr auto;align-items:center;gap:calc(var(--u)*2);
-    background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*3) calc(var(--u)*2.6);transition:color .4s}
+    background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.8) calc(var(--u)*2.4);transition:color .4s}
   .cr-per{font-size:calc(var(--u)*2.2);font-weight:800;color:var(--muted)}
   .cr-per small{display:block;font-size:.8em;font-weight:600;margin-top:calc(var(--u)*.3)}
   .cr-name{font-size:calc(var(--u)*4.4);font-weight:900}
   .cr-chip{font-size:calc(var(--u)*1.7);font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*1.2)}
-  .scan{position:absolute;left:0;right:0;top:0;z-index:0;border-radius:calc(var(--u)*1.4);opacity:0;
+  .scan{position:absolute;left:0;top:0;width:100%;z-index:0;border-radius:calc(var(--u)*1.4);opacity:0;
     box-shadow:0 0 0 3px var(--red),0 0 calc(var(--u)*3.5) rgba(200,16,46,.6);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform}
   .crow.hit{background:transparent}
   .ccard{position:absolute;inset:6% 0;opacity:0;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;border-radius:calc(var(--u)*1.8);
@@ -215,26 +215,53 @@
   .cc-test .w{font-size:calc(var(--u)*3.2);font-weight:900;line-height:1.15}
   .cc-test .w span{display:block;font-size:.62em;font-weight:700;opacity:.75}
 
+  .cgroup{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+  .cg-head{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.6)}
+  .cg-when{font-size:calc(var(--u)*2);font-weight:800;color:var(--muted)}
   /* ===== CONDITIONS ===== */
+  .snownow{color:var(--ice);font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+  .rt-top{flex-wrap:nowrap!important}.rt h3{min-width:0}
+  .rt-badge,.rt-top .powder{flex:none;font-size:calc(var(--u)*1.2)!important;padding:calc(var(--u)*.3) calc(var(--u)*.7)!important}
+  .cond-town{padding:calc(var(--u)*1.5) calc(var(--u)*2.2)}
+  .cond-town .mini{flex-direction:column;gap:calc(var(--u)*.15);padding:calc(var(--u)*.6) calc(var(--u)*1.2)}
+  .cond-town .mini i{font-size:calc(var(--u)*2)}
+  .cond-town .mini b{font-size:calc(var(--u)*2)} .cond-town .mini span,.cond-town .mini em{font-size:calc(var(--u)*1.5)}
+  .ct-days{gap:calc(var(--u)*.7)}
+  .rt h3{font-size:calc(var(--u)*2.2)!important}
+
+  .ct-txt{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*2);align-items:center}
+  .ct-txt .ct-temp{grid-column:1;grid-row:1 / span 3}
+  .ct-txt .kicker,.ct-txt .ct-cond,.ct-txt .ct-meta{grid-column:2}
+  .crow{grid-template-columns:minmax(0,1fr) auto!important}
+  .crow .cr-per{grid-column:1 / -1}
+  .crow .cr-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(var(--u)*3.8)}
+
+  .sbars{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1);margin-top:auto;flex:none}
+  .sb{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);min-width:0}
+  .sb span{font-size:calc(var(--u)*1.6);font-weight:800}
+  .sb em{font-style:normal;font-size:calc(var(--u)*1.4);color:var(--muted);font-weight:700}
+  .sb-track{width:100%;height:calc(var(--u)*4.2);display:flex;align-items:flex-end;background:rgba(255,255,255,.05);border-radius:calc(var(--u)*.5);overflow:hidden}
+  .sb-track b{display:block;width:100%;background:var(--ice);border-radius:calc(var(--u)*.5) calc(var(--u)*.5) 0 0}
+
   .cond-town{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2)}
   .ct-main{display:flex;align-items:center;gap:calc(var(--u)*2.4)}
-  .ct-icon{font-size:calc(var(--u)*7.5);line-height:1}
-  .ct-temp{font-size:calc(var(--u)*7.5);font-weight:900;line-height:.95;letter-spacing:-.03em}
-  .ct-cond{font-size:calc(var(--u)*2.6);font-weight:800}
+  .ct-icon{font-size:calc(var(--u)*5.5);line-height:1}
+  .ct-temp{font-size:calc(var(--u)*6);font-weight:900;line-height:.95;letter-spacing:-.03em}
+  .ct-cond{font-size:calc(var(--u)*2.3);font-weight:800}
   .ct-meta{font-size:calc(var(--u)*1.8);color:var(--muted);margin-top:calc(var(--u)*.4)}
   .ct-days{display:flex;gap:calc(var(--u)*1)}
   .mini{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);background:#231e1f;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*1.2)}
-  .mini span{font-weight:800;font-size:calc(var(--u)*1.7)} .mini i{font-style:normal;font-size:calc(var(--u)*2.8)}
+  .mini span{font-weight:800;font-size:calc(var(--u)*1.7)} .mini i{font-style:normal;font-size:calc(var(--u)*2.4)}
   .mini b{font-size:calc(var(--u)*2.2)} .mini em{font-style:normal;color:var(--muted);font-size:calc(var(--u)*1.7)}
   .resorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.8);flex:1;min-height:0}
   .rt{position:relative;border-radius:calc(var(--u)*1.4);min-height:0}
-  .rt-in{position:relative;z-index:1;height:100%;background:linear-gradient(180deg,#1d191a,#121011);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:inherit;
+  .rt-in{position:relative;z-index:1;height:100%;gap:calc(var(--u)*.8)!important;padding:calc(var(--u)*1.7) calc(var(--u)*1.9)!important;background:linear-gradient(180deg,#1d191a,#121011);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:inherit;
     padding:calc(var(--u)*2.2);display:flex;flex-direction:column;gap:calc(var(--u)*1.2);overflow:hidden}
   .rt-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:calc(var(--u)*.6)}
   .rt h3{font-size:calc(var(--u)*2.6);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .rt-stats{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
   .rt .lbl{font-size:calc(var(--u)*1.25);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--muted);font-weight:800}
-  .rt .val{font-size:calc(var(--u)*4.2);font-weight:900;line-height:1;color:var(--ink)}
+  .rt .val{font-size:calc(var(--u)*3.8);font-weight:900;line-height:1;color:var(--ink)}
   .rt.snowing .rt-in{border-top-color:#7fcaff}.rt.snowing .val{color:var(--ice)}
   .rt .val small{font-size:.42em;color:var(--muted)}
   .rt .row{display:flex;justify-content:space-between;font-size:calc(var(--u)*1.7);color:var(--muted);white-space:nowrap}
@@ -255,6 +282,7 @@
   @keyframes badge{0%,100%{opacity:1}50%{opacity:.55}}
   .cond-town.snowing-town{background:var(--panel)}
 
+  @media (orientation: landscape){ .rt .row{font-size:calc(var(--u)*1.4)} .sb-track{height:calc(var(--u)*3)} .rt .val{font-size:calc(var(--u)*3.4)} .rt-in{gap:calc(var(--u)*.55)!important} }
   /* ---------- PORTRAIT (screen rotated vertical) ---------- */
   @media (orientation: portrait){
     :root{ --u: min(1.85vw, 1vh); }
@@ -285,17 +313,19 @@
     .nowpanel{padding:calc(var(--u)*2.4) calc(var(--u)*3)}
     .np-title{font-size:calc(var(--u)*5.6)} .np-left span{font-size:calc(var(--u)*7.5)}
     .daylist .pl{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.55) calc(var(--u)*1.2)}
-    .crow{grid-template-columns:minmax(0,1fr) auto;padding:calc(var(--u)*3) calc(var(--u)*2.8)}
+    .crow{grid-template-columns:minmax(0,1fr) auto;padding:calc(var(--u)*1.8) calc(var(--u)*2.4)}
     .cr-per{grid-column:1 / -1}
-    .cr-name{font-size:calc(var(--u)*5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cr-name{font-size:calc(var(--u)*4.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ccard{inset:3% 0}
     .cc-head{flex-direction:column;align-items:flex-start}
     .cc-mod{text-align:left}
-    .cond-town{flex-direction:column;align-items:stretch}
-    .ct-days{justify-content:space-between}.mini{flex:1}
+    .crows{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*2.2)}
+    .cond-town{flex-direction:column;align-items:stretch;gap:calc(var(--u)*1.2)}
+    .ct-main{gap:calc(var(--u)*2)}
+    .ct-days{justify-content:space-between;flex-direction:row}.cond-town .mini{flex:1;flex-direction:column;padding:calc(var(--u)*.6)}
+    .mini i{font-size:calc(var(--u)*2.2)}
+    .sb-track{height:calc(var(--u)*3.6)}
     .resorts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
-    .rt .bars{display:none}
-    .rt-in{gap:calc(var(--u)*.7);padding:calc(var(--u)*1.8) calc(var(--u)*2)} .rt .val{font-size:calc(var(--u)*3.8)}
     .cond-town{padding:calc(var(--u)*1.8) calc(var(--u)*2.2)}
     #top{height:calc(var(--u)*8.5);padding:0 calc(var(--u)*2.4)}
     #stage{inset:calc(var(--u)*8.5) 0 calc(var(--u)*3.4) 0}
@@ -564,7 +594,7 @@ const colorWord = c => c === "red" ? "Red" : c === "black" ? "Black" : "";
 function renderTop() {
   const d = now(), k = keyOf(d), c = colorOf(k);
   $("#title").textContent = C.school || "BOZEMAN HAWKS";
-  $("#subtitle").textContent = C.title || "";
+  $("#subtitle").textContent = C.subtitle || ""; $("#subtitle").style.display = C.subtitle ? "" : "none";
   let h = d.getHours() % 12 || 12;
   $("#clock").textContent = `${h}:${pad(d.getMinutes())}`;
   $("#nightclock").textContent = `${h}:${pad(d.getMinutes())}`;
@@ -749,67 +779,84 @@ function slideNow() {
 
 /* ============ today's classes (animated) ============ */
 function meetingsUntil(cls, from, to) { let n = 0; for (let k = addDays(from, 1); k <= to; k = addDays(k, 1)) if (colorOf(k) === cls.color) n++; return n; }
-function classCard(cls, period) {
+function classCard(cls, period, date, isToday) {
   const v = classView(cls), k = todayKey();
-  const before = cls.lessons.filter(l => !l.isSpecial).map(l => ({ ...l, when: classDate(cls, l) })).filter(l => l.when < k && l.assignment);
+  const real = cls.lessons.filter(l => !l.isSpecial || l.isTest).map(l => ({ ...l, when: classDate(cls, l) }));
+  const lesson = real.find(l => l.when === date);
+  const before = real.filter(l => l.when < k && l.assignment && !l.isTest);
   const hw = before[before.length - 1];
-  const lesson = v.today;
   let test = "";
   if (v.test) {
     const dd = daysBetween(k, v.test.when), mt = meetingsUntil(cls, k, v.test.when);
     test = `<div class="cc-test"><div class="n num" ${dd === 0 ? 'style="font-size:calc(var(--u)*4.4)"' : ""}>${dd === 0 ? "TODAY" : dd}${dd > 0 ? `<small>day${dd === 1 ? "" : "s"}</small>` : ""}</div>
       <div class="w">${esc(v.test.section)}<span>${esc(fmtLong(v.test.when))}${dd > 0 ? ` · ${mt} class${mt === 1 ? "" : "es"} away` : ""}</span></div></div>`;
   }
-  return `<div class="cc-head"><div><div class="cc-per">${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div>
+  const lessonLabel = isToday ? "Today's lesson" : `Next class · ${fmtShort(date)}`;
+  return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em;margin-right:.6em">${colorWord(cls.color)}</span>${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div>
       <div class="cc-mod">${esc(v.module)}</div></div>
-    <div class="cc-sec"><b>Today's lesson</b>${lesson ? `<div class="cc-big"><em>${esc(lesson.section)}</em> ${esc(lesson.topic && lesson.topic !== lesson.section ? lesson.topic : "")}</div>` : `<div class="cc-big muted">No new lesson today</div>`}</div>
+    <div class="cc-sec"><b>${esc(lessonLabel)}</b>${lesson ? `<div class="cc-big"><em>${esc(lesson.section)}</em> ${esc(lesson.topic && lesson.topic !== lesson.section ? lesson.topic : "")}</div>` : `<div class="cc-big muted">No new lesson</div>`}</div>
     <div class="cc-sec"><b>Previous homework</b><div class="cc-mid">${hw ? `${esc(hw.assignment)} <span class="muted">· from ${esc(fmtShort(hw.when))}</span>` : `<span class="muted">None posted</span>`}</div></div>
     ${test || `<div class="cc-sec"><b>Next test</b><div class="cc-mid muted">Nothing on the calendar</div></div>`}`;
 }
+// Both Red and Black classes, every day (today's color first). Back-to-back blocks of the same class are merged.
+function classGroups() {
+  const k = todayKey(), today = colorOf(k);
+  const colors = today === "black" ? ["black", "red"] : ["red", "black"];
+  return colors.map(color => {
+    let date = color === today ? k : null;
+    for (let i = 1; !date && i < 40; i++) { const d = addDays(k, i); if (colorOf(d) === color) date = d; }
+    const sched = (date && fromKey(date).getDay() === 3 ? C.schedule.wednesday : C.schedule.regular) || [];
+    const blocks = [];
+    for (const p of sched.filter(p => p.class && p.class[color])) {
+      const last = blocks[blocks.length - 1], name = p.class[color];
+      if (last && last.cls === name) { last.label = last.label.replace(/ Block$/, "") + " & " + p.label; last.end = p.end; }
+      else blocks.push({ label: p.label, start: p.start, end: p.end, cls: name });
+    }
+    return { color, date, isToday: color === today, blocks };
+  }).filter(g => g.blocks.length);
+}
 function slideClasses() {
-  const k = todayKey(), ps = periodsFor(k); if (!ps) return null;
-  const blocks = ps.filter(p => p.cls);
-  if (!blocks.length) return null;
-  const rows = blocks.map((p, i) => {
-    const cls = state.classes.find(c => c.name === p.cls); const v = cls ? classView(cls) : null;
-    const dd = v && v.test ? daysBetween(k, v.test.when) : null;
-    return `<div class="crow" data-i="${i}"><div class="cr-per">${esc(p.label)}<small class="num">${fmt12(p.start)}–${fmt12(p.end)}</small></div>
-      <div class="cr-name">${esc(p.cls)}</div>${dd != null ? `<div class="cr-chip">${dd === 0 ? "Test today" : `Test in ${dd}d`}</div>` : ""}</div>`;
-  }).join("");
+  const k = todayKey(), groups = classGroups();
+  if (!groups.length) return null;
+  const items = [];
+  const html = groups.map(g => `<div class="cgroup"><div class="cg-head"><span class="pill ${g.color}">${colorWord(g.color)} Day</span><span class="cg-when">${g.isToday ? "Today" : g.date ? esc(fmtShort(g.date)) : ""}</span></div>` +
+    g.blocks.map(p => {
+      const cls = state.classes.find(c => c.name === p.cls); const v = cls ? classView(cls) : null;
+      const dd = v && v.test ? daysBetween(k, v.test.when) : null;
+      items.push({ p, cls, g });
+      return `<div class="crow" data-i="${items.length - 1}"><div class="cr-per">${esc(p.label)}<small class="num">${fmt12(p.start)}–${fmt12(p.end)}</small></div>
+        <div class="cr-name">${esc(p.cls)}</div>${dd != null ? `<div class="cr-chip">${dd === 0 ? "Test today" : `Test in ${dd}d`}</div>` : ""}</div>`;
+    }).join("") + `</div>`).join("");
+  const HOLD = (C.classCardSeconds || 5) * 1000;
   return { html: `<div class="classes">
-      <div class="clist"><div class="kicker">Today's Classes · ${colorWord(colorOf(k))} Day</div><div class="crows"><div class="scan"></div>${rows}</div></div>
+      <div class="clist"><div class="kicker">Classes in Room</div><div class="crows"><div class="scan"></div>${html}</div></div>
       <div class="ccard"></div></div>`,
     mount(el, timers) {
       const list = el.querySelector(".clist"), card = el.querySelector(".ccard"), scan = el.querySelector(".scan"), rowsEl = [...el.querySelectorAll(".crow")];
-      const HOLD = (C.classCardSeconds || 6) * 1000;
-      let t = 1200;
-      blocks.forEach((p, i) => {
-        const cls = state.classes.find(c => c.name === p.cls);
-        timers.push(setTimeout(() => {               // move the highlight down to this row
-          const r = rowsEl[i]; scan.style.opacity = 1;
-          scan.style.transform = `translateY(${r.offsetTop}px)`; scan.style.height = r.offsetHeight + "px";
+      const crows = el.querySelector(".crows");
+      let t = 1000;
+      items.forEach((it, i) => {
+        timers.push(setTimeout(() => {
+          const r = rowsEl[i], rr = r.getBoundingClientRect(), cr = crows.getBoundingClientRect(); scan.style.opacity = 1;
+          scan.style.transform = `translate(${rr.left - cr.left}px, ${rr.top - cr.top}px)`; scan.style.height = rr.height + "px"; scan.style.width = rr.width + "px";
           rowsEl.forEach(x => x.classList.toggle("hit", x === r));
         }, t));
-        timers.push(setTimeout(() => {               // expand into the card
-          const r = rowsEl[i].getBoundingClientRect(), box = el.getBoundingClientRect();
-          card.innerHTML = cls ? classCard(cls, p) : `<div class="cc-name">${esc(p.cls)}</div>`;
+        timers.push(setTimeout(() => {
+          const r = rowsEl[i].getBoundingClientRect();
+          card.innerHTML = it.cls ? classCard(it.cls, it.p, it.g.date, it.g.isToday) : `<div class="cc-name">${esc(it.p.cls)}</div>`;
           card.style.transition = "none"; card.classList.add("open");
           const f = card.getBoundingClientRect();
           card.style.transform = `translate(${r.left - f.left}px, ${r.top - f.top}px) scale(${r.width / f.width}, ${r.height / f.height})`;
-          card.style.opacity = 0.3;
-          card.getBoundingClientRect();
+          card.style.opacity = 0.3; card.getBoundingClientRect();
           card.style.transition = "transform .7s cubic-bezier(.2,.8,.2,1), opacity .4s";
-          card.style.transform = "none"; card.style.opacity = 1;
-          list.classList.add("blur");
+          card.style.transform = "none"; card.style.opacity = 1; list.classList.add("blur");
         }, t + 700));
-        timers.push(setTimeout(() => {               // collapse
-          card.style.opacity = 0; card.style.transform = "scale(.96)"; list.classList.remove("blur");
-        }, t + 700 + HOLD));
+        timers.push(setTimeout(() => { card.style.opacity = 0; card.style.transform = "scale(.96)"; list.classList.remove("blur"); }, t + 700 + HOLD));
         t += 700 + HOLD + 700;
       });
       timers.push(setTimeout(() => { scan.style.opacity = 0; rowsEl.forEach(x => x.classList.remove("hit")); }, t));
     },
-    seconds: 1.2 + blocks.length * (1.4 + (C.classCardSeconds || 6)) + 1.5 };
+    seconds: 1 + items.length * (1.4 + HOLD / 1000) + 1.5 };
 }
 
 /* ============ conditions: town weather + resorts ============ */
@@ -826,7 +873,7 @@ function slideConditions() {
   const [ic, txt] = WMO(w.current.weather_code), D = w.daily;
   const days = D.time.slice(1, 5).map((t, i) => `<div class="mini"><span>${DOW[fromKey(t).getDay()].slice(0, 3)}</span><i>${WMO(D.weather_code[i + 1])[0]}</i><b class="num">${Math.round(D.temperature_2m_max[i + 1])}°</b><em class="num">${Math.round(D.temperature_2m_min[i + 1])}°</em></div>`).join("");
   townHTML = `<div class="cond-town panel ${isSnowCode(w.current.weather_code) || force ? "snowing-town" : ""}">
-      <div class="ct-main"><div class="ct-icon">${ic}</div><div><div class="kicker">${esc(C.town.name)} now</div>
+      <div class="ct-main"><div class="ct-icon">${ic}</div><div class="ct-txt"><div class="kicker">${esc(C.town.name)} now</div>
         <div class="ct-temp num">${Math.round(w.current.temperature_2m)}°</div><div class="ct-cond">${txt}</div>
         <div class="ct-meta num">H ${Math.round(D.temperature_2m_max[0])}° · L ${Math.round(D.temperature_2m_min[0])}° · Feels ${Math.round(w.current.apparent_temperature)}° · Wind ${Math.round(w.current.wind_speed_10m)} mph</div></div></div>
       <div class="ct-days">${days}</div></div>`;
@@ -836,13 +883,14 @@ function slideConditions() {
     const sf = s.daily.snowfall_sum, past = (sf[1] || 0) + (sf[2] || 0);
     const fsum = (sf[3] || 0) + (sf[4] || 0) + (sf[5] || 0);
     const snowing = force || isSnowCode(s.current.weather_code);
-    const bars = s.daily.time.slice(3, 6).map((t, j) => `<div><span class="num">${f(sf[3 + j])}"</span><b style="height:${Math.max(3, (sf[3 + j] || 0) / Math.max(1, ...sf.slice(3, 6)) * 70)}%"></b><em>${DOW[fromKey(t).getDay()].slice(0, 3)}</em></div>`).join("");
+    const top = Math.max(2, ...sf.slice(3, 6).map(x => x || 0));          // scale: tallest day (at least 2")
+    const bars = s.daily.time.slice(3, 6).map((t, j) => `<div class="sb"><span class="num">${f(sf[3 + j])}"</span><div class="sb-track"><b style="height:${Math.max(4, (sf[3 + j] || 0) / top * 100).toFixed(0)}%"></b></div><em>${DOW[fromKey(t).getDay()].slice(0, 3)}</em></div>`).join("");
     return `<div class="rt ${snowing ? "snowing" : ""}"><div class="rt-in">
-      <div class="rt-top"><h3>${esc(m.name)}</h3>${snowing ? `<span class="rt-badge">Snowing</span>` : fsum >= 6 ? `<span class="powder">Powder</span>` : ""}</div>
+      <div class="rt-top"><h3>${esc(m.name)}</h3>${fsum >= 6 ? `<span class="powder">Powder</span>` : ""}</div>
       <div class="rt-stats"><div><div class="lbl">Past 48 hrs</div><div class="val num">${f(past)}<small>in</small></div></div>
         <div><div class="lbl">Next 3 days</div><div class="val num">${f(fsum)}<small>in</small></div></div></div>
-      <div class="row num"><span>${Math.round(s.current.temperature_2m)}°F</span><span>${Math.round(s.current.wind_speed_10m)} mph wind</span></div>
-      <div class="bars">${bars}</div></div></div>`;
+      <div class="row num"><span>${Math.round(s.current.temperature_2m)}°F${snowing ? ` · <b class="snownow">Snowing</b>` : ""}</span><span>${Math.round(s.current.wind_speed_10m)} mph</span></div>
+      <div class="sbars">${bars}</div></div></div>`;
   }).join("") : "";
   return `${townHTML}
     <div class="kicker" style="display:flex;justify-content:space-between;gap:1em"><span>Ski Report</span><span class="note" style="letter-spacing:0;text-transform:none;font-weight:500">Model forecast · check resorts for official totals</span></div>
