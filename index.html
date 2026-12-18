@@ -323,6 +323,23 @@
   .slide.out{opacity:0!important;transition:opacity .3s ease!important}
   .slide.on:not(.t-wipe){transition-delay:.22s}
   /* ===== CONDITIONS ===== */
+  /* snowfall graph */
+  .sg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.8);padding-left:calc(var(--u)*2.6)}
+  .sg-line{position:absolute;left:0;right:0;top:calc(var(--u)*2.1);border-top:1px dashed rgba(143,211,255,.28)}
+  .sg-line span{position:absolute;left:0;top:calc(var(--u)*-.85);font-size:calc(var(--u)*1.05);color:#7fa8c4;font-weight:700}
+  .sc{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.35);min-width:0}
+  .sc b{font-size:calc(var(--u)*1.5);font-weight:900;height:calc(var(--u)*1.8);line-height:calc(var(--u)*1.8)}
+  .sc.zero b{color:var(--dim)}
+  .st{width:100%;height:calc(var(--u)*4.6);display:flex;align-items:flex-end;border-bottom:2px solid #3b5468}
+  .st i{display:block;width:100%;border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0;transform-origin:50% 100%;
+    background:linear-gradient(to top,#2f7fc0,#8fd3ff 70%,#d8f1ff)}
+  .sc.big .st i{background:linear-gradient(to top,#5fb6ff,#d8f1ff 60%,#fff);box-shadow:0 0 calc(var(--u)*1.2) rgba(143,211,255,.55)}
+  .sc.big b{color:#d8f1ff}
+  .sc em{font-style:normal;font-size:calc(var(--u)*1.3);color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .slide.on .st i{animation:grow .9s cubic-bezier(.2,.9,.25,1) both}
+  @keyframes grow{from{transform:scaleY(0)}}
+  body.simple .st i{animation:none!important}
+
   .rt-graph{margin-top:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
   .rt-graph .sb-cap{margin-top:0}
   .resorts.n4 .rt-stats.n3 .val{font-size:calc(var(--u)*2.6)!important}
@@ -402,7 +419,7 @@
   .cond-town.snowing-town{background:var(--panel)}
 
   @media (orientation: landscape){ .so.feature{min-height:0;padding:calc(var(--u)*2.6) calc(var(--u)*3);font-size:calc(var(--u)*3.8)} .so{padding:calc(var(--u)*1.4) calc(var(--u)*2.2);font-size:calc(var(--u)*2.5)} .so-list{gap:calc(var(--u)*1.1);overflow:hidden}
-    .cd-num{font-size:calc(var(--u)*18)} .cd-tsub{font-size:calc(var(--u)*1.7)} .cd-tile.sun .cd-tsub+.cd-tsub{display:none} .rt .sb-track{height:calc(var(--u)*2.3)!important} .rt-stats.n3 .val{font-size:calc(var(--u)*2.8)!important} .rt .row{display:none} .sb span{font-size:calc(var(--u)*1.35)} }
+    .cd-num{font-size:calc(var(--u)*18)} .cd-tsub{font-size:calc(var(--u)*1.7)} .cd-tile.sun .cd-tsub+.cd-tsub{display:none} .rt .st{height:calc(var(--u)*2.4)!important} .sg-line{top:calc(var(--u)*2.1)} .rt-stats.n3 .val{font-size:calc(var(--u)*2.8)!important} .rt .row{display:none} .sb span{font-size:calc(var(--u)*1.35)} }
   @media (orientation: landscape){ .ccard{inset:1% 0!important;padding:calc(var(--u)*2.2) calc(var(--u)*2.8)!important;gap:calc(var(--u)*1.4)!important}
     .ccard .cc-name{font-size:calc(var(--u)*4.6)} .ccard .cc-head{padding-bottom:calc(var(--u)*1.2)}
     .ccard .cc-test{padding:calc(var(--u)*1.2) calc(var(--u)*2.2)} .ccard .cc-test .n{font-size:calc(var(--u)*4.6)} .ccard .cc-test .w{font-size:calc(var(--u)*2.6)}
@@ -458,7 +475,7 @@
     .ct-main{gap:calc(var(--u)*2)}
     .ct-days{justify-content:space-between;flex-direction:row}.cond-town .mini{flex:1;flex-direction:column;padding:calc(var(--u)*.6)}
     .mini i{font-size:calc(var(--u)*2.2)}
-    .sb-track{height:calc(var(--u)*3.6)}
+    .sb-track{height:calc(var(--u)*3.6)} .st{height:calc(var(--u)*3.8)}
     .resorts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
     .cond-town{padding:calc(var(--u)*1.8) calc(var(--u)*2.2)}
     #top{height:calc(var(--u)*8.5);padding:0 calc(var(--u)*2.4)}
@@ -710,6 +727,7 @@ async function loadWeather() {
   const M = C.mountains, j = s => M.map(m => m[s]).join(",");
   const s = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${j("lat")}&longitude=${j("lon")}&elevation=${j("elevM")}&current=temperature_2m,weather_code,wind_speed_10m&hourly=snowfall&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code&past_days=2&forecast_days=4&temperature_unit=fahrenheit&precipitation_unit=inch&wind_speed_unit=mph&timezone=auto`, "snow");
   state.snow = s ? (Array.isArray(s) ? s : [s]) : null;
+  if (!location.protocol.startsWith("file")) state.bases = await getJSON("snow-bases.json?t=" + Date.now(), "bases");
 }
 
 /* ============ poll ============ */
@@ -1168,22 +1186,26 @@ function slideConditions() {
     const sf = s.daily.snowfall_sum, past = sum48(s, -1), next = sum48(s, 1);
     const fsum = (sf[3] || 0) + (sf[4] || 0) + (sf[5] || 0);
     const snowing = force || (glow && isSnowCode(s.current.weather_code));
-    const base = (S.skiBase || {})[m.name];
+    const auto = state.bases && state.bases.resorts && state.bases.resorts[m.name], typed = (S.skiBase || {})[m.name];
+    const useAuto = auto && auto.inches != null && !(auto.stale && typed && typed.inches != null);
+    const base = useAuto ? { inches: auto.inches, tag: auto.stale ? "" : "RESORT" } : typed ? { inches: typed.inches, asOf: typed.asOf } : null;
     const stats = [
       st.base ? `<div><div class="lbl">Base${base && base.asOf ? ` <span class="asof">${esc(fmtShort(base.asOf).split(", ")[1])}</span>` : ""}</div><div class="val num">${base && base.inches !== "" && base.inches != null ? `${esc(base.inches)}<small>in</small>` : `<span class="muted">—</span>`}</div></div>` : "",
       st.past48 ? `<div><div class="lbl">Past 48h</div><div class="val num">${f(past)}<small>in</small></div></div>` : "",
       st.next48 ? `<div><div class="lbl">Next 48h</div><div class="val num">${f(next)}<small>in</small></div></div>` : "",
     ].filter(Boolean);
-    const top = Math.max(2, ...sf.slice(3, 6).map(x => x || 0));          // scale: tallest day (at least 2")
-    const bars = s.daily.time.slice(3, 6).map((t, j) => `<div class="sb"><span class="num">${f(sf[3 + j])}"</span><div class="sb-track"><b style="height:${Math.max(4, (sf[3 + j] || 0) / top * 100).toFixed(0)}%"></b></div><em>${DOW[fromKey(t).getDay()].slice(0, 3)}</em></div>`).join("");
+    const di = [2, 3, 4, 5].filter(i => s.daily.time[i]);                  // today + next 3 days
+    const vals = di.map(i => sf[i] || 0), top = Math.max(2, Math.ceil(Math.max(...vals)));
+    const bars = `<div class="sg"><div class="sg-line"><span class="num">${top}"</span></div>` + di.map((i, j) => { const v = vals[j], z = v < 0.05;
+      return `<div class="sc ${v >= 4 ? "big" : ""} ${z ? "zero" : ""}"><b class="num">${z ? "–" : f(v) + '"'}</b><div class="st"><i style="height:${z ? 0 : Math.max(6, v / top * 100).toFixed(0)}%;animation-delay:${.25 + j * .12}s"></i></div><em>${j === 0 ? "Today" : DOW[fromKey(s.daily.time[i]).getDay()].slice(0, 3)}</em></div>`; }).join("") + `</div>`;
     return `<div class="rt ${snowing ? "snowing" : ""}"><div class="rt-in">
       <div class="rt-top"><h3>${esc(m.name)}</h3>${fsum >= 6 ? `<span class="powder">Powder</span>` : ""}</div>
       ${stats.length ? `<div class="rt-stats n${stats.length}">${stats.join("")}</div>` : ""}
       <div class="row num"><span>${Math.round(s.current.temperature_2m)}°F${snowing ? ` · <b class="snownow">Snowing</b>` : ""}</span><span>${Math.round(s.current.wind_speed_10m)} mph</span></div>
-      ${st.graph ? `<div class="rt-graph"><div class="sb-cap">Forecast snowfall</div><div class="sbars">${bars}</div></div>` : ""}</div></div>`;
+      ${st.graph ? `<div class="rt-graph"><div class="sb-cap">Forecast snowfall</div>${bars}</div>` : ""}</div></div>`;
   }).join("");
   return `${townHTML}
-    <div class="kicker" style="display:flex;justify-content:space-between;gap:1em"><span>Ski Report</span><span class="note" style="letter-spacing:0;text-transform:none;font-weight:500">Model forecast · check resorts for official totals</span></div>
+    <div class="kicker" style="display:flex;justify-content:space-between;gap:1em"><span>Ski Report</span><span class="note" style="letter-spacing:0;text-transform:none;font-weight:500">Base from resort reports · snowfall from forecast models</span></div>
     <div class="resorts stg n${shown.length}">${tiles || `<div class="panel ct-cond">${SN ? "No mountains turned on" : "Ski data unavailable right now"}</div>`}</div>`;
 }
 

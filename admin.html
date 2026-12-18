@@ -90,7 +90,7 @@
 
   <section id="ski">
     <h2>Ski Report</h2>
-    <p class="hint">Choose which mountains and numbers show. <b>Past 48 / Next 48 hrs</b> and the forecast graph update by themselves. <b>Base</b> comes from you: type the settled base from each resort's snow report, and the screen shows it with the date you entered it.</p>
+    <p class="hint">Choose which mountains and numbers show. Everything updates by itself: <b>base depth</b> comes from each resort's own snow report, and <b>past/next 48 hrs</b> and the graph come from the weather forecast.</p>
     <div class="cols">
       <div><div class="colhead">Mountains</div><div id="mtnList"></div></div>
       <div><div class="colhead">Show on each tile</div>
@@ -99,7 +99,8 @@
         <label class="check"><input type="checkbox" data-ss="next48"> Snow expected in the next 48 hrs</label>
         <label class="check"><input type="checkbox" data-ss="graph"> 3-day forecast graph</label></div>
     </div>
-    <label>Settled base (inches)</label>
+    <label>Settled base</label>
+    <p class="hint" style="margin:0 0 6px">Read automatically from each resort's own website every 2 hours. The boxes are a <b>backup</b>, used only if a resort's site can't be read.</p>
     <div class="rows" id="baseRows"></div>
   </section>
 
@@ -220,12 +221,16 @@ function fill() {
   timingUI(); skiUI();
 }
 const MTN = ((window.DASH_CONFIG || {}).mountains || []).map(m => m.name);
+let AUTO = null;
+fetch("snow-bases.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { AUTO = j; skiUI(); }).catch(() => {});
 const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 function skiUI() {
   $("mtnList").innerHTML = MTN.map(n => `<label class="check"><input type="checkbox" data-mtn="${esc(n)}" ${S.mountainsOn[n] !== false ? "checked" : ""}> ${esc(n)}</label>`).join("");
   document.querySelectorAll("[data-ss]").forEach(c => c.checked = S.skiStats[c.dataset.ss] !== false);
   $("baseRows").innerHTML = MTN.map(n => { const b = S.skiBase[n] || {};
-    return `<div class="lrow" style="grid-template-columns:1fr 110px 1fr"><span style="font-weight:700">${esc(n)}</span><input type="number" min="0" max="400" data-base="${esc(n)}" value="${b.inches ?? ""}" placeholder="—"><span class="small">${b.asOf ? "as of " + esc(b.asOf) : "not entered yet"}</span></div>`; }).join("");
+    const a = AUTO && AUTO.resorts && AUTO.resorts[n];
+    const auto = a ? `<b style="color:${a.stale ? "var(--bad)" : "var(--good)"}">${a.inches}″</b> from ${esc(a.source || "resort")}${a.stale ? " (couldn't update, using last reading)" : ""}` : "not read yet";
+    return `<div class="lrow" style="grid-template-columns:1fr 1.4fr 100px"><span style="font-weight:700">${esc(n)}</span><span class="small">${auto}</span><input type="number" min="0" max="400" data-base="${esc(n)}" value="${b.inches ?? ""}" placeholder="backup"></div>`; }).join("");
 }
 function readForm() {
   readLists();
