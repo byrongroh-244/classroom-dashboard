@@ -308,12 +308,13 @@
   .slide.t-wipe{transition-delay:.38s}
   .slide.on{transform:none}
   #wipe{position:fixed;inset:calc(var(--u)*7) 0 calc(var(--u)*3) 0;pointer-events:none;z-index:4;overflow:hidden}
-  #wipe i{position:absolute;top:-10%;bottom:-10%;left:-90%;width:80%;transform:translateX(0) skewX(-16deg);will-change:transform}
+  #wipe{visibility:hidden} #wipe.go{visibility:visible}
+  #wipe i{position:absolute;top:-10%;bottom:-10%;left:-160%;width:80%;transform:translateX(0) skewX(-16deg);will-change:transform}
   #wipe i:nth-child(1){background:var(--red)}
   #wipe i:nth-child(2){background:#000;box-shadow:calc(var(--u)*-1.2) 0 0 #fff}
   #wipe.go i{animation:wipe 1.05s cubic-bezier(.6,0,.3,1) both}
   #wipe.go i:nth-child(2){animation-delay:.09s}
-  @keyframes wipe{to{transform:translateX(250%) skewX(-16deg)}}
+  @keyframes wipe{to{transform:translateX(430%) skewX(-16deg)}}
   .slide.on .stg>*{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
   .slide.on .stg>*:nth-child(2){animation-delay:.12s}.slide.on .stg>*:nth-child(3){animation-delay:.24s}
   .slide.on .stg>*:nth-child(4){animation-delay:.36s}.slide.on .stg>*:nth-child(5){animation-delay:.48s}.slide.on .stg>*:nth-child(6){animation-delay:.6s}
