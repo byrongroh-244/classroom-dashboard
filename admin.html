@@ -53,7 +53,7 @@
 </head>
 <body>
 <header><img src="hawk.png" alt=""><h1>DASHBOARD ADMIN</h1><a href="./" target="_blank">Open dashboard</a></header>
-<nav><a href="#poll">Poll</a><a href="#screens">Screens</a><a href="#countdowns">Countdowns</a><a href="#problem">Problem</a><a href="#events">Events</a><a href="#shout">Shout-outs</a><a href="#announce">Announcement</a><a href="#hours">Hours</a><a href="#timing">Timing & look</a></nav>
+<nav><a href="#poll">Poll</a><a href="#screens">Screens</a><a href="#ski">Ski report</a><a href="#countdowns">Countdowns</a><a href="#problem">Problem</a><a href="#events">Events</a><a href="#shout">Shout-outs</a><a href="#announce">Announcement</a><a href="#hours">Hours</a><a href="#timing">Timing & look</a></nav>
 <main>
   <div id="notlive" class="warn" style="display:none"></div>
 
@@ -86,6 +86,21 @@
       <div><div class="colhead">School hours</div><div id="listSchool"></div></div>
       <div><div class="colhead">After hours</div><div id="listAfter"></div></div>
     </div>
+  </section>
+
+  <section id="ski">
+    <h2>Ski Report</h2>
+    <p class="hint">Choose which mountains and numbers show. <b>Past 48 / Next 48 hrs</b> and the forecast graph update by themselves. <b>Base</b> comes from you: type the settled base from each resort's snow report, and the screen shows it with the date you entered it.</p>
+    <div class="cols">
+      <div><div class="colhead">Mountains</div><div id="mtnList"></div></div>
+      <div><div class="colhead">Show on each tile</div>
+        <label class="check"><input type="checkbox" data-ss="base"> Settled base</label>
+        <label class="check"><input type="checkbox" data-ss="past48"> Snow in the past 48 hrs</label>
+        <label class="check"><input type="checkbox" data-ss="next48"> Snow expected in the next 48 hrs</label>
+        <label class="check"><input type="checkbox" data-ss="graph"> 3-day forecast graph</label></div>
+    </div>
+    <label>Settled base (inches)</label>
+    <div class="rows" id="baseRows"></div>
   </section>
 
   <section id="countdowns">
@@ -159,6 +174,7 @@
 <div class="savebar"><button class="primary" id="save">Save settings</button></div>
 <div id="status"></div>
 
+<script src="config.js"></script>
 <script src="firebase-config.js"></script>
 <script src="settings-defaults.js"></script>
 <script type="module" src="live.js"></script>
@@ -201,7 +217,15 @@ function fill() {
   for (const k of TEXT) $(k).value = S[k] ?? "";
   for (const k of BOOL) $(k).checked = !!S[k];
   rowsUI("cdRows", S.countdowns, "cd"); rowsUI("evRows", S.events, "ev"); rowsUI("soRows", S.shoutouts, "so");
-  timingUI();
+  timingUI(); skiUI();
+}
+const MTN = ((window.DASH_CONFIG || {}).mountains || []).map(m => m.name);
+const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+function skiUI() {
+  $("mtnList").innerHTML = MTN.map(n => `<label class="check"><input type="checkbox" data-mtn="${esc(n)}" ${S.mountainsOn[n] !== false ? "checked" : ""}> ${esc(n)}</label>`).join("");
+  document.querySelectorAll("[data-ss]").forEach(c => c.checked = S.skiStats[c.dataset.ss] !== false);
+  $("baseRows").innerHTML = MTN.map(n => { const b = S.skiBase[n] || {};
+    return `<div class="lrow" style="grid-template-columns:1fr 110px 1fr"><span style="font-weight:700">${esc(n)}</span><input type="number" min="0" max="400" data-base="${esc(n)}" value="${b.inches ?? ""}" placeholder="—"><span class="small">${b.asOf ? "as of " + esc(b.asOf) : "not entered yet"}</span></div>`; }).join("");
 }
 function readForm() {
   readLists();
@@ -214,6 +238,13 @@ function readForm() {
   s.countdowns = s.countdowns.filter(c => c && c.name && c.name.trim() && c.date).map(c => ({ name: c.name.trim(), date: c.date }));
   s.events = s.events.filter(e => e && e.text && e.text.trim() && e.date).map(e => ({ date: e.date, text: e.text.trim() })).sort((a, b) => a.date < b.date ? -1 : 1);
   s.shoutouts = s.shoutouts.map(x => String(x || "").trim()).filter(Boolean);
+  document.querySelectorAll("[data-mtn]").forEach(c => s.mountainsOn[c.dataset.mtn] = c.checked);
+  document.querySelectorAll("[data-ss]").forEach(c => s.skiStats[c.dataset.ss] = c.checked);
+  document.querySelectorAll("[data-base]").forEach(i => {      // stamp today's date only when a number changes
+    const n = i.dataset.base, v = i.value.trim(), old = S.skiBase[n] || {};
+    if (v === "") delete s.skiBase[n];
+    else if (String(old.inches ?? "") !== v) s.skiBase[n] = { inches: Math.round(+v), asOf: todayISO() };
+  });
   return s;
 }
 

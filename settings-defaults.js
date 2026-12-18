@@ -27,6 +27,9 @@ window.DEFAULT_SETTINGS = {
   problemTitle: "", problemText: "", problemAnswer: "", problemReveal: false,
   events: [],                                         // [{ date: "YYYY-MM-DD", text }]
   shoutouts: [],                                      // ["Student of the Week: Maya!", ...]
+  mountainsOn: {},                                    // { "Bridger Bowl": false } hides a mountain (all on by default)
+  skiStats: { base: true, past48: true, next48: true, graph: true },
+  skiBase: {},                                        // { "Bridger Bowl": { inches: 42, asOf: "2026-12-17" } } typed from resort reports
 };
 // Fill in anything missing (older saved settings, Firebase dropping empty lists).
 window.mergeSettings = function (x) {
@@ -36,5 +39,6 @@ window.mergeSettings = function (x) {
     screensSchool: { ...D.screensSchool, ...(x.screensSchool || {}) },
     screensAfter: { ...D.screensAfter, ...(x.screensAfter || {}) },
     slideSeconds: { ...D.slideSeconds, ...(x.slideSeconds || {}) },
+    skiStats: { ...D.skiStats, ...(x.skiStats || {}) }, mountainsOn: { ...(x.mountainsOn || {}) }, skiBase: { ...(x.skiBase || {}) },
     countdowns: list(x.countdowns), events: list(x.events), shoutouts: list(x.shoutouts) };
 };
