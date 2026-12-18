@@ -238,6 +238,90 @@
   .ccard{display:none}.ccard.open{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto}
   .cc-body{display:flex;flex-direction:column;gap:calc(var(--u)*1.8);min-height:0;overflow:hidden}
   .ccard .cc-test{margin-top:0}
+  /* ===== COUNTDOWNS ===== */
+  .cdown{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--u)*2.2)}
+  .cd-hero{position:relative;overflow:hidden;border-radius:calc(var(--u)*1.8);background:#000;border:2px solid var(--red);
+    display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*4)}
+  .cd-hero::before{content:"";position:absolute;inset:0;opacity:.5;
+    background:repeating-linear-gradient(-55deg,transparent 0 calc(var(--u)*4),rgba(200,16,46,.16) calc(var(--u)*4) calc(var(--u)*5.5))}
+  .cd-hero::after{content:"";position:absolute;right:-12%;top:-30%;width:60%;height:160%;background:var(--red);transform:skewX(-18deg);opacity:.9}
+  .cd-hero>*{position:relative;z-index:1}
+  .cd-kick{font-size:calc(var(--u)*4);font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+  .cd-num{font-size:calc(var(--u)*24);font-weight:900;line-height:.85;letter-spacing:-.04em;margin-top:calc(var(--u)*1.5)}
+  .cd-num.today{font-size:calc(var(--u)*13)}
+  .cd-unit{font-size:calc(var(--u)*3.4);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+  .cd-when{font-size:calc(var(--u)*2.2);color:#ffd9de;margin-top:calc(var(--u)*1.4);font-weight:700}
+  .cd-tiles{display:flex;flex-direction:column;gap:calc(var(--u)*1.3);min-height:0;overflow:hidden}
+  .cd-tile{padding:calc(var(--u)*1.5) calc(var(--u)*2.2)!important} .cd-tnum{font-size:calc(var(--u)*4.8)!important} .cd-row{font-size:calc(var(--u)*2.2)!important;padding:calc(var(--u)*.45) 0!important}
+  .cd-tile{background:var(--panel);border:1px solid var(--line);border-left:calc(var(--u)*.6) solid var(--red);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2) calc(var(--u)*2.4)}
+  .cd-tile.sun{border-left-color:#ffb347}
+  .cd-tnum{font-size:calc(var(--u)*6);font-weight:900;line-height:1;margin:calc(var(--u)*.6) 0}
+  .cd-tnum small{font-size:.4em;color:var(--muted)}
+  .cd-tsub{font-size:calc(var(--u)*1.9);color:var(--muted);margin-top:calc(var(--u)*.4)}
+  .cd-row{display:flex;justify-content:space-between;font-size:calc(var(--u)*2.4);font-weight:800;padding:calc(var(--u)*.7) 0;border-bottom:1px solid var(--line)}
+  .cd-row:last-child{border:0} .cd-row b{color:var(--gold)}
+
+  /* ===== PROBLEM OF THE WEEK (graph paper) ===== */
+  .prob{height:100%;border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*4.5);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3);
+    background-color:#0e0c0d;border:1px solid var(--line);
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:calc(var(--u)*3) calc(var(--u)*3);position:relative;overflow:hidden}
+  .prob::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*.8);background:var(--red)}
+  .prob-text{font-size:calc(var(--u)*4.6);font-weight:800;line-height:1.22}
+  .prob-ans{background:var(--red);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2) calc(var(--u)*2.6);font-size:calc(var(--u)*4);font-weight:900;align-self:flex-start}
+  .prob-ans b{display:block;font-size:.42em;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:calc(var(--u)*.5)}
+  .prob-hint{font-size:calc(var(--u)*2.2);color:var(--muted);font-weight:700}
+
+  /* ===== EVENTS (timeline) ===== */
+  .events{height:100%;display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}
+  .ev-head{display:flex;align-items:center;gap:calc(var(--u)*2)} .ev-head img{height:calc(var(--u)*8)}
+  .ev-list{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*1.6);padding-left:calc(var(--u)*1.2)}
+  .ev-list::before{content:"";position:absolute;left:calc(var(--u)*5.6);top:calc(var(--u)*2);bottom:calc(var(--u)*2);width:3px;background:var(--line)}
+  .ev{position:relative;display:grid;grid-template-columns:calc(var(--u)*9) 1fr;gap:calc(var(--u)*2.4);align-items:center}
+  .ev-date{background:#000;border:2px solid var(--line);border-radius:calc(var(--u)*1);text-align:center;padding:calc(var(--u)*.8) 0;position:relative;z-index:1}
+  .ev-date b{display:block;font-size:calc(var(--u)*1.6);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .ev-date span{font-size:calc(var(--u)*2.2);font-weight:900}
+  .ev-text{font-size:calc(var(--u)*3);font-weight:800;line-height:1.15}
+  .ev-text em{display:block;font-style:normal;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:calc(var(--u)*.3)}
+  .ev.now .ev-date{background:var(--red);border-color:var(--red)} .ev.now .ev-date b{color:#fff}
+
+  /* ===== SHOUT-OUTS ===== */
+  .shout{height:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+  .so-list{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.2);flex:1;min-height:0}
+  .so{background:var(--panel);border:1px solid var(--line);border-left:calc(var(--u)*.6) solid var(--red);border-radius:calc(var(--u)*1.2);
+    padding:calc(var(--u)*2.2) calc(var(--u)*2.6);font-size:calc(var(--u)*3);font-weight:800;line-height:1.2}
+  .so.feature{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--red),var(--red-deep));border:0;font-size:calc(var(--u)*4.6);font-weight:900;
+    padding:calc(var(--u)*4) calc(var(--u)*3.4);min-height:calc(var(--u)*20);display:flex;align-items:center}
+  .so.feature img{position:absolute;right:-6%;bottom:-18%;height:120%;opacity:.2;filter:grayscale(1) brightness(1.7)}
+  .so.feature span{position:relative}
+
+  /* ===== POLL: last week ===== */
+  .lastwin{margin-top:calc(var(--u)*2.2);border-top:1px solid var(--line);padding-top:calc(var(--u)*1.6);font-size:calc(var(--u)*1.9);color:var(--muted)}
+  .lastwin b{display:block;font-size:.8em;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:calc(var(--u)*.3)}
+  .lastwin span{display:block;color:var(--ink);font-weight:800;font-size:1.15em;margin-top:calc(var(--u)*.3)} .lastwin em{font-style:normal;color:var(--gold)}
+
+  /* ===== TRANSITIONS ===== */
+  .slide{transition:opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .slide.t-rise{transform:translateY(calc(var(--u)*5))}
+  .slide.t-slide{transform:translateX(calc(var(--u)*10))}
+  .slide.t-zoom{transform:scale(.95)}
+  .slide.t-wipe{transition-delay:.38s}
+  .slide.on{transform:none}
+  #wipe{position:fixed;inset:calc(var(--u)*7) 0 calc(var(--u)*3) 0;pointer-events:none;z-index:4;overflow:hidden}
+  #wipe i{position:absolute;top:-10%;bottom:-10%;left:-90%;width:80%;transform:translateX(0) skewX(-16deg);will-change:transform}
+  #wipe i:nth-child(1){background:var(--red)}
+  #wipe i:nth-child(2){background:#000;box-shadow:calc(var(--u)*-1.2) 0 0 #fff}
+  #wipe.go i{animation:wipe 1.05s cubic-bezier(.6,0,.3,1) both}
+  #wipe.go i:nth-child(2){animation-delay:.09s}
+  @keyframes wipe{to{transform:translateX(250%) skewX(-16deg)}}
+  .slide.on .stg>*{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+  .slide.on .stg>*:nth-child(2){animation-delay:.12s}.slide.on .stg>*:nth-child(3){animation-delay:.24s}
+  .slide.on .stg>*:nth-child(4){animation-delay:.36s}.slide.on .stg>*:nth-child(5){animation-delay:.48s}.slide.on .stg>*:nth-child(6){animation-delay:.6s}
+  @keyframes pop{from{opacity:0;transform:translateY(calc(var(--u)*2.4))}}
+  body.simple .slide{transform:none!important;transition:opacity .7s ease!important}
+  body.simple .stg>*{animation:none!important} body.simple #wipe{display:none}
+  .slide.out{opacity:0!important;transition:opacity .3s ease!important}
+  .slide.on:not(.t-wipe){transition-delay:.22s}
   /* ===== CONDITIONS ===== */
   .snownow{color:var(--ice);font-weight:900;text-transform:uppercase;letter-spacing:.06em}
   .rt-top{flex-wrap:nowrap!important}.rt h3{min-width:0}
@@ -302,6 +386,8 @@
   @keyframes badge{0%,100%{opacity:1}50%{opacity:.55}}
   .cond-town.snowing-town{background:var(--panel)}
 
+  @media (orientation: landscape){ .so.feature{min-height:0;padding:calc(var(--u)*2.6) calc(var(--u)*3);font-size:calc(var(--u)*3.8)} .so{padding:calc(var(--u)*1.4) calc(var(--u)*2.2);font-size:calc(var(--u)*2.5)} .so-list{gap:calc(var(--u)*1.1);overflow:hidden}
+    .cd-num{font-size:calc(var(--u)*18)} .cd-tsub{font-size:calc(var(--u)*1.7)} .cd-tile.sun .cd-tsub+.cd-tsub{display:none} }
   @media (orientation: landscape){ .ccard{inset:1% 0!important;padding:calc(var(--u)*2.2) calc(var(--u)*2.8)!important;gap:calc(var(--u)*1.4)!important}
     .ccard .cc-name{font-size:calc(var(--u)*4.6)} .ccard .cc-head{padding-bottom:calc(var(--u)*1.2)}
     .ccard .cc-test{padding:calc(var(--u)*1.2) calc(var(--u)*2.2)} .ccard .cc-test .n{font-size:calc(var(--u)*4.6)} .ccard .cc-test .w{font-size:calc(var(--u)*2.6)}
@@ -328,6 +414,10 @@
     .urow .t{white-space:normal}
     .poll{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:calc(var(--u)*4)}
     .qr{width:calc(var(--u)*30);height:calc(var(--u)*30)}
+    .cdown{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+    .cd-hero{padding:calc(var(--u)*3) calc(var(--u)*3.6)} .cd-num{font-size:calc(var(--u)*13)} .cd-kick{font-size:calc(var(--u)*3.6)}
+    #wipe{inset:calc(var(--u)*8.5) 0 calc(var(--u)*3.4) 0}
+    .ev-text{font-size:calc(var(--u)*3.2)}
     .nowgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
     .daylist{min-height:0;overflow:hidden}
     .nowday{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date date" "big clock" "sp sp";
@@ -369,6 +459,7 @@
   <div class="right"><span id="topdate"></span><span id="toppill" class="pill none">—</span><span id="clock" class="num"></span></div>
 </div>
 <div id="stage"></div>
+<div id="wipe"><i></i><i></i></div>
 <div id="bottom"><div id="dots"></div><div id="bar"><b></b></div><div id="status"></div></div>
 <div id="night"><img src="hawk.png" alt="" style="width:22vw;opacity:.14;margin-bottom:2vw"><div id="nightclock"></div></div>
 <div id="preview">PREVIEW · SAMPLE DATA</div>
@@ -395,8 +486,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const params = new URLSearchParams(location.search);
 
 /* ============ admin settings (from Firebase; last copy kept on this computer) ============ */
-const D0 = window.DEFAULT_SETTINGS;
-function mergeSettings(x) { x = x || {}; return { ...D0, ...x, screensSchool: { ...D0.screensSchool, ...(x.screensSchool || {}) }, screensAfter: { ...D0.screensAfter, ...(x.screensAfter || {}) } }; }
+const mergeSettings = x => window.mergeSettings(x);
 let S = mergeSettings((() => { try { return JSON.parse(localStorage.getItem("hawks-settings")); } catch (e) { return null; } })());
 const live = { poll: null, counts: [0, 0, 0, 0], stopVotes: null };
 
@@ -740,8 +830,9 @@ function slidePoll() {
     const opts = lp.options.map((o, i) => `<div class="opt ${total && live.counts[i] === lead ? "lead" : ""}"><i style="width:${live.counts[i] / max * 100}%"></i><span>${String.fromCharCode(65 + i)}. ${esc(o)}</span><span class="num">${live.counts[i]}</span></div>`).join("");
     const voteUrl = new URL("vote.html", location.href.split("?")[0]).href;
     return { html: `<div class="poll"><div><div class="kicker">Poll of the Week</div><div class="pq" style="margin-top:calc(var(--u)*1.4)">${esc(lp.question)}</div>
-        <div class="opts" data-live="opts">${opts}</div>
-        <div class="sub" style="margin-top:calc(var(--u)*1.6)" data-live="total">${total} vote${total === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}</div></div>
+        <div class="opts stg" data-live="opts">${opts}</div>
+        <div class="sub" style="margin-top:calc(var(--u)*1.6)" data-live="total">${total} vote${total === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}</div>
+        ${lp.last && lp.last.winner ? `<div class="lastwin"><b>Last poll</b>${esc(lp.last.question || "")}<span>${lp.last.tie ? "Tie! Top pick:" : "Winner:"} <em>${esc(lp.last.winner)}</em> · ${lp.last.pct}%</span></div>` : ""}</div>
       ${lp.open === false ? "" : `<div class="qrbox"><div class="qr">${qrSvg(voteUrl)}</div><div class="scanvote">Scan to vote</div></div>`}</div>`,
       live(el) {   // bars move as votes come in
         const t = live.counts.reduce((a, b) => a + b, 0), mx = Math.max(1, ...live.counts), ld = Math.max(...live.counts);
@@ -757,6 +848,94 @@ function slidePoll() {
       <div class="opts">${opts || `<div class="empty">No votes yet. Be the first!</div>`}</div>
       <div class="sub" style="margin-top:calc(var(--u)*1.6)">${p.total} vote${p.total === 1 ? "" : "s"} this week</div></div>
     <div class="qrbox"><div class="qr">${qrSvg(url)}</div><div class="scanvote">Scan to vote</div></div></div>`;
+}
+
+/* ============ countdowns, finals & daylight ============ */
+const titleCase = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/\bPir\b/, "PIR");
+function breakGroups() {      // runs of no-school days found in the sheet, e.g. Winter Break 12/21–1/1
+  const out = [];
+  for (const k of Object.keys(specials).sort()) {
+    const lab = specials[k]; if (!HOLIDAY.test(lab)) continue;
+    const name = titleCase(lab.split(" — ")[0].trim()), g = out[out.length - 1];
+    if (g && g.name === name && daysBetween(g.end, k) <= 3) g.end = k; else out.push({ name, start: k, end: k });
+  }
+  return out;
+}
+function dayLengthMin(d) {    // sunrise-to-sunset length for the town, from the sun's position (good to a minute or two)
+  const lat = C.town.lat * Math.PI / 180, N = Math.round((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  const decl = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + N) / 365);
+  const cosH = (Math.sin(-0.833 * Math.PI / 180) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
+  return 2 * Math.acos(Math.max(-1, Math.min(1, cosH))) * 180 / Math.PI / 15 * 60;
+}
+const hmLen = m => `${Math.floor(m / 60)}h ${pad(Math.round(m % 60))}m`;
+function slideCountdown() {
+  const k = todayKey(), items = [];
+  let inBreak = null;
+  if (S.autoBreaks !== false) for (const g of breakGroups()) {
+    if (g.start <= k && k <= g.end) inBreak = g;
+    else if (g.start > k) items.push({ name: g.name, date: g.start, note: g.end > g.start ? `${fmtShort(g.start)} – ${fmtShort(g.end)}` : fmtShort(g.start) });
+  }
+  for (const c of S.countdowns || []) if (c.date >= k) items.push({ name: c.name, date: c.date, note: fmtShort(c.date) });
+  items.sort((a, b) => a.date < b.date ? -1 : 1);
+  const hero = items[0];
+  // finals + school days left
+  let finals = null;
+  if (S.showSemester !== false) {
+    const fk = Object.keys(specials).sort().find(d => d >= k && /finals?/i.test(specials[d]));
+    if (fk) { let n = 0; for (let d = addDays(k, 1); d < fk; d = addDays(d, 1)) if (colorOf(d)) n++; finals = { date: fk, days: daysBetween(k, fk), school: n }; }
+  }
+  // daylight
+  let day = null;
+  if (S.showDaylight !== false) {
+    const d = fromKey(k), len = dayLengthMin(d), yest = dayLengthMin(fromKey(addDays(k, -1)));
+    const M = d.getMonth(), Y = d.getFullYear(); let line;
+    if (M === 11 && d.getDate() < 21) { const n = 21 - d.getDate(); line = `Shortest day of the year in ${n} day${n === 1 ? "" : "s"}`; }
+    else if (M === 11 || M < 5 || (M === 5 && d.getDate() < 21)) {          // after the winter solstice: days getting longer
+      const g = Math.round(len - dayLengthMin(new Date(M === 11 ? Y : Y - 1, 11, 21)));
+      line = g > 0 ? `+${g} min of daylight since Dec 21` : "Shortest day of the year";
+    } else { const l = Math.round(dayLengthMin(new Date(Y, 5, 21)) - len); line = l > 0 ? `${l} min less daylight than on June 21` : "Longest day of the year"; }
+    const diff = Math.round((len - yest) * 60), w = state.wx && state.wx.daily;
+    const tm = s => { const [h, m] = s.slice(11).split(":"); return fmt12(`${h}:${m}`); };
+    day = { len, line, diff, rise: w ? tm(w.sunrise[0]) : null, set: w ? tm(w.sunset[0]) : null };
+  }
+  if (!hero && !inBreak && !finals && !day) return null;
+  let heroHTML;
+  if (inBreak) { const back = nextSchoolDay(inBreak.end) || addDays(inBreak.end, 1); heroHTML = `<div class="cd-kick">Enjoy ${esc(inBreak.name)}!</div><div class="cd-num num">${daysBetween(k, back)}</div><div class="cd-unit">days until we're back</div><div class="cd-when">${esc(fmtLong(back))}</div>`; }
+  else if (hero) { const dd = daysBetween(k, hero.date); heroHTML = `<div class="cd-kick">${esc(hero.name)}</div>${dd === 0 ? `<div class="cd-num today">TODAY</div>` : `<div class="cd-num num">${dd}</div><div class="cd-unit">day${dd === 1 ? "" : "s"} to go</div>`}<div class="cd-when">${esc(hero.note)}</div>`; }
+  else heroHTML = `<div class="cd-kick">Hawks Countdown</div><div class="cd-unit" style="margin-top:calc(var(--u)*2)">Nothing coming up yet</div>`;
+  const more = items.slice(1, 3).map(i => `<div class="cd-row"><span>${esc(i.name)}</span><b class="num">${daysBetween(k, i.date)}d</b></div>`).join("");
+  const tiles = [
+    finals ? `<div class="cd-tile"><div class="kicker">Finals</div><div class="cd-tnum num">${finals.days}<small> days</small></div><div class="cd-tsub">${finals.school} school day${finals.school === 1 ? "" : "s"} left · ${esc(fmtShort(finals.date))}</div></div>` : "",
+    day ? `<div class="cd-tile sun"><div class="kicker">Daylight today</div><div class="cd-tnum num">${hmLen(day.len)}</div><div class="cd-tsub">${esc(day.line)}</div>${day.rise ? `<div class="cd-tsub num">Sunrise ${day.rise} am · Sunset ${day.set} pm · ${(() => { const a = Math.abs(day.diff), t = a >= 60 ? `${Math.floor(a / 60)} min ${a % 60} sec` : `${a} sec`; return a === 0 ? "same as yesterday" : `${t} ${day.diff > 0 ? "longer" : "shorter"} than yesterday`; })()}</div>` : ""}</div>` : "",
+    more ? `<div class="cd-tile"><div class="kicker">Also coming up</div>${more}</div>` : "",
+  ].join("");
+  return `<div class="cdown"><div class="cd-hero">${heroHTML}</div><div class="cd-tiles stg">${tiles}</div></div>`;
+}
+
+/* ============ problem of the week ============ */
+function slideProblem() {
+  if (!S.problemText) return null;
+  return `<div class="prob"><div class="kicker" style="color:var(--gold)">${esc(S.problemTitle || "Problem of the Week")}</div>
+    <div class="prob-text">${esc(S.problemText).replace(/\n/g, "<br>")}</div>
+    ${S.problemReveal && S.problemAnswer ? `<div class="prob-ans"><b>Answer</b>${esc(S.problemAnswer)}</div>` : `<div class="prob-hint">Work it out. The answer goes up next week.</div>`}</div>`;
+}
+
+/* ============ hawks events ============ */
+function slideEvents() {
+  const k = todayKey(), list = (S.events || []).filter(e => e.date >= k).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 5);
+  if (!list.length) return null;
+  const rows = list.map(e => { const d = fromKey(e.date), dd = daysBetween(k, e.date);
+    return `<div class="ev ${dd === 0 ? "now" : ""}"><div class="ev-date"><b>${DOW[d.getDay()].slice(0, 3)}</b><span class="num">${MON[d.getMonth()]} ${d.getDate()}</span></div>
+      <div class="ev-text">${dd === 0 ? `<em>Today</em>` : dd === 1 ? `<em>Tomorrow</em>` : ""}${esc(e.text)}</div></div>`; }).join("");
+  return `<div class="events"><div class="ev-head"><img src="hawk.png" alt=""><div><div class="kicker">Coming up</div><div class="h1">Hawks Events</div></div></div><div class="ev-list stg">${rows}</div></div>`;
+}
+
+/* ============ shout-outs ============ */
+function slideShoutouts() {
+  const list = (S.shoutouts || []).filter(Boolean).slice(0, 5);
+  if (!list.length) return null;
+  return `<div class="shout"><div class="kicker">Hawks</div><div class="h1">Shout-outs</div>
+    <div class="so-list stg">${list.map((t, i) => `<div class="so ${i === 0 ? "feature" : ""}">${i === 0 ? `<img src="hawk.png" alt="">` : ""}<span>${esc(t)}</span></div>`).join("")}</div></div>`;
 }
 
 /* ============ announcement ============ */
@@ -969,15 +1148,15 @@ function slideConditions() {
   }).join("") : "";
   return `${townHTML}
     <div class="kicker" style="display:flex;justify-content:space-between;gap:1em"><span>Ski Report</span><span class="note" style="letter-spacing:0;text-transform:none;font-weight:500">Model forecast · check resorts for official totals</span></div>
-    <div class="resorts">${tiles || `<div class="panel ct-cond">Ski data unavailable right now</div>`}</div>`;
+    <div class="resorts stg">${tiles || `<div class="panel ct-cond">Ski data unavailable right now</div>`}</div>`;
 }
 
 /* ============ rotation ============ */
-let order = [], idx = 0, timer = null, paused = false, slideTimers = [], liveFn = null, curSeconds = 14;
+let order = [], idx = 0, timer = null, paused = false, slideTimers = [], liveFn = null, curSeconds = 14, showCount = 0;
 function buildOrder() {
-  const map = { now: slideNow, classes: slideClasses, conditions: slideConditions, poll: slidePoll, announce: slideAnnounce };
+  const map = { now: slideNow, classes: slideClasses, conditions: slideConditions, poll: slidePoll, countdown: slideCountdown, problem: slideProblem, events: slideEvents, shoutouts: slideShoutouts, announce: slideAnnounce };
   const on = screenMode() === "school" ? S.screensSchool : S.screensAfter;
-  order = ["now", "classes", "conditions", "poll", "announce"].filter(k => on[k]).map(k => ({ id: k, fn: map[k] }));
+  order = window.SCREEN_KEYS.filter(k => on[k] && map[k]).map(k => ({ id: k, fn: map[k] }));
   if (!order.length) order = [{ id: "now", fn: slideNow }];
   const dots = document.getElementById("dots"); if (dots) dots.innerHTML = order.map((_, x) => `<i class="${x === idx ? "on" : ""}"></i>`).join("");
 }
@@ -991,12 +1170,15 @@ function show(i) {
       if (typeof out === "string") out = { html: out };
       idx = j;
       slideTimers.forEach(clearTimeout); slideTimers = [];
-      const el = document.createElement("div"); el.className = "slide s-" + o.id; el.innerHTML = out.html;
+      const T = ["wipe", "rise", "slide", "zoom"], tt = S.transitions === "simple" ? "fade" : T[(showCount++) % T.length];
+      document.body.classList.toggle("simple", S.transitions === "simple");
+      const el = document.createElement("div"); el.className = "slide s-" + o.id + " t-" + tt; el.innerHTML = out.html;
+      if (tt === "wipe" && showCount > 1) { const w = $("#wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove("go"), 1400); }
       stage.appendChild(el);
       liveFn = out.live ? () => out.live(el) : null; if (liveFn) liveFn();
       requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("on"); if (out.mount) out.mount(el, slideTimers); }));
-      [...stage.children].slice(0, -1).forEach(old => { old.classList.remove("on"); setTimeout(() => old.remove(), 1000); });
-      curSeconds = out.seconds || S.secondsPerSlide || 15;
+      [...stage.children].slice(0, -1).forEach(old => { old.classList.add("out"); old.classList.remove("on"); setTimeout(() => old.remove(), 1000); });
+      curSeconds = out.seconds || (S.slideSeconds && S.slideSeconds[o.id]) || S.secondsPerSlide || 15;
       $("#dots").innerHTML = order.map((_, x) => `<i class="${x === idx ? "on" : ""}"></i>`).join("");
       const bar = $("#bar b"); bar.style.transition = "none"; bar.style.transform = "scaleX(0)"; bar.getBoundingClientRect();
       if (!paused) requestAnimationFrame(() => { bar.style.transition = `transform ${curSeconds}s linear`; bar.style.transform = "scaleX(1)"; });

@@ -8,44 +8,58 @@
   :root{--red:#c8102e;--bg:#0b0a0a;--panel:#191617;--line:#2d2627;--ink:#f7f5f2;--muted:#a8a3a3;--good:#5fd38d;--bad:#ff5a6e}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;font-size:16px}
-  header{background:#000;border-bottom:4px solid var(--red);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-  header img{height:44px} header h1{margin:0;font-size:20px;letter-spacing:.05em} header a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;background:var(--red);padding:8px 14px;border-radius:8px}
-  main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  header{background:#000;border-bottom:4px solid var(--red);padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  header img{height:42px} header h1{margin:0;font-size:19px;letter-spacing:.05em} header a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;background:var(--red);padding:8px 14px;border-radius:8px;white-space:nowrap}
+  nav{display:flex;gap:8px;flex-wrap:wrap;max-width:760px;margin:14px auto 0;padding:0 16px}
+  nav a{color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:14px;font-weight:600}
+  main{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;scroll-margin-top:80px}
   h2{margin:0 0 4px;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+  h2 small{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-left:8px}
   .hint{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.45}
   label{display:block;font-weight:700;margin:12px 0 6px}
-  input[type=text],input[type=time],input[type=number],textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3a3233;background:#0f0d0e;color:#fff;font-size:16px;font-family:inherit}
+  input[type=text],input[type=time],input[type=number],input[type=date],textarea,select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3a3233;background:#0f0d0e;color:#fff;font-size:16px;font-family:inherit}
+  input[type=date]{color-scheme:dark}
   textarea{min-height:90px;resize:vertical}
   .opts{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
   .opts b{color:var(--red);font-size:18px;width:22px;text-align:center}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:600px){.cols,.row{grid-template-columns:1fr}}
+  @media (max-width:600px){.cols,.row,.row3{grid-template-columns:1fr}}
   .check{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;background:#0f0d0e;margin-bottom:6px;font-weight:600;cursor:pointer}
-  .check input{width:20px;height:20px;accent-color:var(--red)}
+  .check input{width:20px;height:20px;accent-color:var(--red);flex:none}
   .colhead{font-weight:800;margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--muted)}
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  button{padding:12px 18px;border-radius:9px;border:0;font-weight:800;font-size:15px;cursor:pointer}
+  button{padding:12px 18px;border-radius:9px;border:0;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
   .primary{background:var(--red);color:#fff}.secondary{background:#2d2627;color:var(--ink)}
   .tally{margin-top:16px;display:flex;flex-direction:column;gap:6px}
   .bar{position:relative;background:#0f0d0e;border-radius:8px;overflow:hidden;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700}
   .bar i{position:absolute;inset:0 auto 0 0;background:#5a1320}.bar span{position:relative}
-  #status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:12px 18px;border-radius:10px;font-weight:700;display:none;z-index:9}
+  .rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .lrow{display:grid;grid-template-columns:170px 1fr 44px;gap:8px;align-items:center}
+  .lrow.one{grid-template-columns:1fr 44px}
+  @media (max-width:600px){.lrow{grid-template-columns:1fr 44px}.lrow input[type=date]{grid-column:1 / -1}}
+  .x{background:#2d2627;color:var(--muted);padding:10px 0;width:44px}
+  .add{background:transparent;border:1px dashed #4a4041;color:var(--ink);margin-top:10px}
+  #status{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:12px 18px;border-radius:10px;font-weight:700;display:none;z-index:9;white-space:nowrap}
   .warn{background:#2a1217;border:1px solid var(--red);border-radius:12px;padding:16px;margin-bottom:18px;line-height:1.5}
-  .savebar{position:fixed;left:0;right:0;bottom:0;background:#000d;border-top:1px solid var(--line);padding:12px;display:flex;justify-content:center;backdrop-filter:blur(4px)}
+  .savebar{position:fixed;left:0;right:0;bottom:0;background:#000d;border-top:1px solid var(--line);padding:12px;display:flex;justify-content:center;backdrop-filter:blur(4px);z-index:6}
   .savebar button{min-width:260px}
   .small{font-size:13px;color:var(--muted)}
+  .timing{display:grid;grid-template-columns:1fr 90px;gap:8px 12px;align-items:center}
+  .timing input{padding:8px 10px}
 </style>
 </head>
 <body>
 <header><img src="hawk.png" alt=""><h1>DASHBOARD ADMIN</h1><a href="./" target="_blank">Open dashboard</a></header>
+<nav><a href="#poll">Poll</a><a href="#screens">Screens</a><a href="#countdowns">Countdowns</a><a href="#problem">Problem</a><a href="#events">Events</a><a href="#shout">Shout-outs</a><a href="#announce">Announcement</a><a href="#hours">Hours</a><a href="#timing">Timing & look</a></nav>
 <main>
   <div id="notlive" class="warn" style="display:none"></div>
 
-  <section>
-    <h2>Poll of the Week</h2>
-    <p class="hint">Type the question and 2–4 choices. <b>Start new poll</b> resets the votes to zero. <b>Save changes</b> fixes typos and keeps the votes.</p>
+  <section id="poll">
+    <h2>Poll of the Week <small>saves right away</small></h2>
+    <p class="hint">Type the question and 2–4 choices. <b>Start new poll</b> resets the votes to zero and saves last week's winner for the screen. <b>Save changes</b> fixes typos and keeps the votes.</p>
     <label for="pq">Question</label>
     <input type="text" id="pq" maxlength="120" placeholder="Best way to spend a snow day?">
     <label>Choices</label>
@@ -61,21 +75,68 @@
       <button class="secondary" id="savepoll">Save changes (keep votes)</button>
     </div>
     <div class="tally" id="tally"></div>
+    <p class="small" id="lastpoll"></p>
     <p class="small" id="votelink"></p>
   </section>
 
-  <section>
+  <section id="screens">
     <h2>What shows when</h2>
-    <p class="hint">Tick the screens to show during school hours and after hours. The screen goes dark outside "screen on" hours.</p>
+    <p class="hint">Tick the screens to show during school hours and after hours. A screen with nothing to show (for example, no events entered) is skipped automatically.</p>
     <div class="cols">
       <div><div class="colhead">School hours</div><div id="listSchool"></div></div>
       <div><div class="colhead">After hours</div><div id="listAfter"></div></div>
     </div>
   </section>
 
-  <section>
+  <section id="countdowns">
+    <h2>Countdowns & Daylight</h2>
+    <p class="hint">The screen counts down to the next thing coming up. Add your own, like Spring Break, Prom or the last day of school.</p>
+    <label class="check"><input type="checkbox" id="autoBreaks"> Include breaks and no-school days from the Google Sheet (e.g. Winter Break)</label>
+    <label class="check"><input type="checkbox" id="showSemester"> Show the finals countdown and school days left</label>
+    <label class="check"><input type="checkbox" id="showDaylight"> Show the daylight tracker (sunrise, sunset, minutes gained since the solstice)</label>
+    <label>Your countdowns</label>
+    <div class="rows" id="cdRows"></div>
+    <button class="add" id="cdAdd">+ Add a countdown</button>
+  </section>
+
+  <section id="problem">
+    <h2>Problem of the Week</h2>
+    <p class="hint">A math puzzle or brain teaser. Tick <b>Show the answer</b> when you're ready to reveal it.</p>
+    <label for="problemTitle">Title (optional)</label>
+    <input type="text" id="problemTitle" maxlength="60" placeholder="Problem of the Week">
+    <label for="problemText">Problem</label>
+    <textarea id="problemText" maxlength="400" placeholder="A ski lift carries 6 people every 15 seconds. How many people can it carry in one hour?"></textarea>
+    <label for="problemAnswer">Answer</label>
+    <input type="text" id="problemAnswer" maxlength="160" placeholder="1,440 people">
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="problemReveal"> Show the answer on the screen</label>
+  </section>
+
+  <section id="events">
+    <h2>Hawks Events</h2>
+    <p class="hint">Games, concerts, spirit days and deadlines. The screen shows the next few. Past dates drop off by themselves.</p>
+    <div class="rows" id="evRows"></div>
+    <button class="add" id="evAdd">+ Add an event</button>
+  </section>
+
+  <section id="shout">
+    <h2>Shout-outs</h2>
+    <p class="hint">Student of the Week, birthdays, congratulations. First names only is a good rule.</p>
+    <div class="rows" id="soRows"></div>
+    <button class="add" id="soAdd">+ Add a shout-out</button>
+  </section>
+
+  <section id="announce">
+    <h2>Announcement</h2>
+    <p class="hint">A full screen of your own text, like "No school Friday" or "Test retakes Thursday at lunch". Tick "Announcement" under What shows when to show it.</p>
+    <label for="announceTitle">Headline</label>
+    <input type="text" id="announceTitle" maxlength="60" placeholder="Reminder">
+    <label for="announceText">Message</label>
+    <textarea id="announceText" maxlength="300" placeholder="Test retakes Thursday at lunch in Room 214."></textarea>
+  </section>
+
+  <section id="hours">
     <h2>Hours</h2>
-    <p class="hint">"School hours" only apply on Red/Black days. The rest of the time the screen counts as after hours, until it turns off.</p>
+    <p class="hint">"School hours" only apply on Red/Black days. The rest of the time counts as after hours, until the screen turns off.</p>
     <div class="row">
       <div><label for="schoolStart">School hours start</label><input type="time" id="schoolStart"></div>
       <div><label for="schoolEnd">School hours end</label><input type="time" id="schoolEnd"></div>
@@ -85,21 +146,12 @@
     <label class="check" style="margin-top:14px"><input type="checkbox" id="weekendsOff"> Screen off on weekends</label>
   </section>
 
-  <section>
-    <h2>Announcement</h2>
-    <p class="hint">A full screen of your own text, such as "No school Friday", "Test retakes Thursday at lunch" or "Go Hawks!". To show it, tick "Announcement" under What shows when.</p>
-    <label for="announceTitle">Headline</label>
-    <input type="text" id="announceTitle" maxlength="60" placeholder="Reminder">
-    <label for="announceText">Message</label>
-    <textarea id="announceText" maxlength="300" placeholder="Test retakes Thursday at lunch in Room 214."></textarea>
-  </section>
-
-  <section>
-    <h2>Display</h2>
-    <div class="row">
-      <div><label for="secondsPerSlide">Seconds per screen</label><input type="number" id="secondsPerSlide" min="5" max="120"></div>
-      <div><label for="classCardSeconds">Seconds per class card</label><input type="number" id="classCardSeconds" min="2" max="20"></div>
-    </div>
+  <section id="timing">
+    <h2>Timing & look</h2>
+    <p class="hint">How many seconds each screen stays up. Classes in Room times itself: it shows each class card for the seconds below.</p>
+    <div class="timing" id="timingRows"></div>
+    <label for="transitions">Transitions between screens</label>
+    <select id="transitions"><option value="varied">Varied: red wipe, rise, slide, zoom</option><option value="simple">Simple fade (smoothest on the Pi)</option></select>
     <label class="check" style="margin-top:14px"><input type="checkbox" id="snowGlow"> Blue glow on resorts when it's snowing</label>
     <label class="check"><input type="checkbox" id="clockSeconds"> Show seconds on the big clock</label>
   </section>
@@ -111,70 +163,107 @@
 <script src="settings-defaults.js"></script>
 <script type="module" src="live.js"></script>
 <script>
-const $ = id => document.getElementById(id), D = window.DEFAULT_SETTINGS, NAMES = window.SCREEN_NAMES;
-const KEYS = ["now", "classes", "conditions", "poll", "announce"];
-let settings = JSON.parse(JSON.stringify(D)), poll = null, stopVotes = null;
+const $ = id => document.getElementById(id), KEYS = window.SCREEN_KEYS, NAMES = window.SCREEN_NAMES;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let S = window.mergeSettings(null), poll = null, counts = [0, 0, 0, 0], stopVotes = null;
+const TEXT = ["schoolStart", "schoolEnd", "screenOn", "screenOff", "announceTitle", "announceText", "problemTitle", "problemText", "problemAnswer", "transitions"];
+const BOOL = ["weekendsOff", "snowGlow", "clockSeconds", "autoBreaks", "showSemester", "showDaylight", "problemReveal"];
 
 function toast(msg, bad) { const s = $("status"); s.textContent = msg; s.style.color = bad ? "var(--bad)" : "var(--good)"; s.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => s.style.display = "none", 3500); }
-function checks(id, which) {
-  $(id).innerHTML = KEYS.map(k => `<label class="check"><input type="checkbox" data-w="${which}" data-k="${k}" ${settings[which][k] ? "checked" : ""}> ${NAMES[k]}</label>`).join("");
+const checks = (id, which) => $(id).innerHTML = KEYS.map(k => `<label class="check"><input type="checkbox" data-w="${which}" data-k="${k}" ${S[which][k] ? "checked" : ""}> ${NAMES[k]}</label>`).join("");
+
+// editable lists
+function rowsUI(boxId, items, kind) {
+  $(boxId).innerHTML = items.map((it, i) => kind === "so"
+    ? `<div class="lrow one"><input type="text" maxlength="90" data-l="${kind}" data-i="${i}" data-f="text" value="${esc(it)}" placeholder="Student of the Week: Maya!"><button class="x" data-del="${kind}" data-i="${i}" title="Remove">×</button></div>`
+    : `<div class="lrow"><input type="date" data-l="${kind}" data-i="${i}" data-f="date" value="${esc(it.date)}"><input type="text" maxlength="${kind === "cd" ? 40 : 90}" data-l="${kind}" data-i="${i}" data-f="${kind === "cd" ? "name" : "text"}" value="${esc(kind === "cd" ? it.name : it.text)}" placeholder="${kind === "cd" ? "Spring Break" : "Basketball vs. Billings West · 7 pm"}"><button class="x" data-del="${kind}" data-i="${i}" title="Remove">×</button></div>`).join("") || `<div class="small">Nothing yet.</div>`;
+}
+const LISTS = { cd: "countdowns", ev: "events", so: "shoutouts" }, BOX = { cd: "cdRows", ev: "evRows", so: "soRows" };
+function readLists() {
+  document.querySelectorAll("[data-l]").forEach(inp => {
+    const arr = S[LISTS[inp.dataset.l]], i = +inp.dataset.i;
+    if (inp.dataset.l === "so") arr[i] = inp.value; else arr[i] = { ...(arr[i] || {}), [inp.dataset.f]: inp.value };
+  });
+}
+document.addEventListener("click", e => {
+  const d = e.target.dataset;
+  if (d.del) { readLists(); S[LISTS[d.del]].splice(+d.i, 1); rowsUI(BOX[d.del], S[LISTS[d.del]], d.del); }
+});
+for (const k of ["cd", "ev", "so"]) $(k + "Add").onclick = () => { readLists(); S[LISTS[k]].push(k === "so" ? "" : k === "cd" ? { name: "", date: "" } : { date: "", text: "" }); rowsUI(BOX[k], S[LISTS[k]], k); };
+
+function timingUI() {
+  $("timingRows").innerHTML = KEYS.map(k => k === "classes"
+    ? `<span>${NAMES.classes}: seconds per class card</span><input type="number" min="2" max="20" id="classCardSeconds" value="${S.classCardSeconds}">`
+    : `<span>${NAMES[k]}</span><input type="number" min="5" max="120" data-sec="${k}" value="${S.slideSeconds[k] ?? S.secondsPerSlide}">`).join("");
 }
 function fill() {
   checks("listSchool", "screensSchool"); checks("listAfter", "screensAfter");
-  for (const k of ["schoolStart", "schoolEnd", "screenOn", "screenOff", "secondsPerSlide", "classCardSeconds", "announceTitle", "announceText"]) $(k).value = settings[k] ?? "";
-  for (const k of ["weekendsOff", "snowGlow", "clockSeconds"]) $(k).checked = !!settings[k];
+  for (const k of TEXT) $(k).value = S[k] ?? "";
+  for (const k of BOOL) $(k).checked = !!S[k];
+  rowsUI("cdRows", S.countdowns, "cd"); rowsUI("evRows", S.events, "ev"); rowsUI("soRows", S.shoutouts, "so");
+  timingUI();
 }
 function readForm() {
-  const s = JSON.parse(JSON.stringify(settings));
+  readLists();
+  const s = JSON.parse(JSON.stringify(S));
   document.querySelectorAll("input[data-w]").forEach(c => s[c.dataset.w][c.dataset.k] = c.checked);
-  for (const k of ["schoolStart", "schoolEnd", "screenOn", "screenOff", "announceTitle", "announceText"]) s[k] = $(k).value.trim();
-  s.secondsPerSlide = Math.min(120, Math.max(5, +$("secondsPerSlide").value || D.secondsPerSlide));
-  s.classCardSeconds = Math.min(20, Math.max(2, +$("classCardSeconds").value || D.classCardSeconds));
-  for (const k of ["weekendsOff", "snowGlow", "clockSeconds"]) s[k] = $(k).checked;
+  for (const k of TEXT) s[k] = $(k).value.trim();
+  for (const k of BOOL) s[k] = $(k).checked;
+  document.querySelectorAll("input[data-sec]").forEach(i => s.slideSeconds[i.dataset.sec] = Math.min(120, Math.max(5, +i.value || 12)));
+  s.classCardSeconds = Math.min(20, Math.max(2, +$("classCardSeconds").value || 5));
+  s.countdowns = s.countdowns.filter(c => c && c.name && c.name.trim() && c.date).map(c => ({ name: c.name.trim(), date: c.date }));
+  s.events = s.events.filter(e => e && e.text && e.text.trim() && e.date).map(e => ({ date: e.date, text: e.text.trim() })).sort((a, b) => a.date < b.date ? -1 : 1);
+  s.shoutouts = s.shoutouts.map(x => String(x || "").trim()).filter(Boolean);
   return s;
 }
+
+// poll
 function pollForm() {
-  const options = [0, 1, 2, 3].map(i => $("po" + i).value.trim()).filter(Boolean);
-  const question = $("pq").value.trim();
+  const options = [0, 1, 2, 3].map(i => $("po" + i).value.trim()).filter(Boolean), question = $("pq").value.trim();
   if (!question) { toast("Type a question first", true); return null; }
   if (options.length < 2) { toast("Add at least 2 choices", true); return null; }
   return { question, options, open: $("popen").checked };
 }
-function showTally(counts) {
+function showTally(c) {
+  counts = c;
   if (!poll) { $("tally").innerHTML = ""; return; }
-  const total = counts.reduce((a, b) => a + b, 0), max = Math.max(1, ...counts);
+  const total = c.reduce((a, b) => a + b, 0), max = Math.max(1, ...c);
   $("tally").innerHTML = `<div class="small">Live results · ${total} vote${total === 1 ? "" : "s"}</div>` +
-    poll.options.map((o, i) => `<div class="bar"><i style="width:${counts[i] / max * 100}%"></i><span>${String.fromCharCode(65 + i)}. ${o.replace(/</g, "&lt;")}</span><span>${counts[i]}</span></div>`).join("");
+    poll.options.map((o, i) => `<div class="bar"><i style="width:${c[i] / max * 100}%"></i><span>${String.fromCharCode(65 + i)}. ${esc(o)}</span><span>${c[i]}</span></div>`).join("");
+}
+function lastResult() {   // summary of the poll that's about to be replaced
+  if (!poll || !poll.options) return null;
+  const total = counts.reduce((a, b) => a + b, 0); if (!total) return null;
+  const top = Math.max(...counts), i = counts.indexOf(top);
+  return { question: poll.question, winner: poll.options[i], pct: Math.round(top / total * 100), total, tie: counts.filter(x => x === top).length > 1 };
 }
 
 fill();
 window.addEventListener("live-ready", () => {
   const L = window.LIVE;
-  if (!L.enabled) {
-    $("notlive").style.display = "block";
-    $("notlive").innerHTML = "<b>Firebase isn't connected yet.</b> Paste your Firebase web app settings into <code>firebase-config.js</code> on GitHub (or send them to Claude), and this page will start saving.";
-    return;
-  }
-  L.onSettings(s => { if (s) { settings = { ...JSON.parse(JSON.stringify(D)), ...s, screensSchool: { ...D.screensSchool, ...(s.screensSchool || {}) }, screensAfter: { ...D.screensAfter, ...(s.screensAfter || {}) } }; fill(); } });
+  if (!L.enabled) { $("notlive").style.display = "block"; $("notlive").innerHTML = "<b>Firebase isn't connected.</b> Check <code>firebase-config.js</code>."; return; }
+  L.onSettings(s => { if (s) { S = window.mergeSettings(s); fill(); } });
   L.onPoll(p => {
     poll = p;
     if (p) { $("pq").value = p.question || ""; [0, 1, 2, 3].forEach(i => $("po" + i).value = (p.options || [])[i] || ""); $("popen").checked = p.open !== false; }
-    if (stopVotes && typeof stopVotes === "function") stopVotes();
+    $("lastpoll").innerHTML = p && p.last ? `Last poll's winner (shown on the screen): <b>${esc(p.last.winner)}</b> · ${p.last.pct}% of ${p.last.total} votes` : "";
+    if (typeof stopVotes === "function") stopVotes();
     if (p && p.pollId) stopVotes = L.onVotes(p.pollId, showTally); else showTally([0, 0, 0, 0]);
   });
-  $("save").onclick = async () => { try { await L.saveSettings(readForm()); toast("Saved. The dashboard updates in a few seconds."); } catch (e) { toast("Couldn't save: " + e.message, true); } };
+  $("save").onclick = async () => { try { const s = readForm(); await L.saveSettings(s); S = window.mergeSettings(s); fill(); toast("Saved. The dashboard updates in a few seconds."); } catch (e) { toast("Couldn't save: " + e.message, true); } };
   $("newpoll").onclick = async () => {
     const f = pollForm(); if (!f) return;
     if (poll && !confirm("Start a new poll? Votes go back to zero.")) return;
-    try { await L.savePoll({ ...f, pollId: Date.now().toString(36) }); toast("New poll is live."); } catch (e) { toast("Couldn't save: " + e.message, true); }
+    const last = lastResult() || (poll && poll.last) || null;
+    try { await L.savePoll({ ...f, pollId: Date.now().toString(36), ...(last ? { last } : {}) }); toast("New poll is live."); } catch (e) { toast("Couldn't save: " + e.message, true); }
   };
   $("savepoll").onclick = async () => {
     const f = pollForm(); if (!f) return;
     if (!poll || !poll.pollId) { toast("No poll yet. Use Start new poll.", true); return; }
-    try { await L.savePoll({ ...f, pollId: poll.pollId }); toast("Poll updated. Votes kept."); } catch (e) { toast("Couldn't save: " + e.message, true); }
+    try { await L.savePoll({ ...f, pollId: poll.pollId, ...(poll.last ? { last: poll.last } : {}) }); toast("Poll updated. Votes kept."); } catch (e) { toast("Couldn't save: " + e.message, true); }
   };
 });
-$("votelink").innerHTML = `Students vote at <b>${new URL("vote.html", location.href).href}</b> (the QR code on the dashboard opens it).`;
+$("votelink").innerHTML = `Students vote at <b>${new URL("vote.html", location.href).href.split("?")[0]}</b> (the QR code on the dashboard opens it).`;
 </script>
 </body>
 </html>

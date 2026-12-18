@@ -71,7 +71,9 @@ You need: the Pi 400 running **Raspberry Pi OS with desktop**, connected to the 
   - What shows when: checklists of screens for **school hours** and **after hours**.
   - Hours: school hours, screen on/off times, weekends off.
   - Announcement: a full screen of your own text (tick "Announcement" to show it).
-  - Display: seconds per screen, seconds per class card, snow glow, clock seconds.
+  - Countdowns & Daylight: breaks from the sheet plus your own countdowns (Spring Break, Prom…), finals countdown, daylight tracker.
+  - Problem of the Week (with a "show the answer" switch), Hawks Events, Shout-outs.
+  - Timing & look: seconds for each screen, varied or simple transitions, snow glow, clock seconds.
   - Changes reach the dashboard within a few seconds.
 - **Voting page:** https://byrongroh-244.github.io/classroom-dashboard/vote.html (the dashboard's QR code opens it). One vote per phone per poll; results update live.
 - Settings, the poll and votes are stored in **Firebase Realtime Database** on the free Spark plan (`firebase-config.js`; security rules in `database.rules.json`).
