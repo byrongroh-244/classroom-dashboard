@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts/inter.css">
 <title>Classroom Dashboard</title>
 <style>
   :root{
@@ -242,9 +243,9 @@
   .cdown{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--u)*2.2)}
   .cd-hero{position:relative;overflow:hidden;border-radius:calc(var(--u)*1.8);background:#000;border:2px solid var(--red);
     display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*4)}
-  .cd-hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  .cd-hero::before{content:"";position:absolute;inset:0;opacity:.5;-webkit-mask:linear-gradient(108deg,#000 0 56%,transparent 56%);mask:linear-gradient(108deg,#000 0 56%,transparent 56%);
     background:repeating-linear-gradient(-55deg,transparent 0 calc(var(--u)*4),rgba(200,16,46,.16) calc(var(--u)*4) calc(var(--u)*5.5))}
-  .cd-hero::after{content:"";position:absolute;right:-12%;top:-30%;width:60%;height:160%;background:var(--red);transform:skewX(-18deg);opacity:.9}
+  .cd-hero{background:linear-gradient(108deg,#000 0 56%,var(--red) 56% 100%)}
   .cd-hero>*{position:relative;z-index:1}
   .cd-kick{font-size:calc(var(--u)*4);font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1}
   .cd-num{font-size:calc(var(--u)*24);font-weight:900;line-height:.85;letter-spacing:-.04em;margin-top:calc(var(--u)*1.5)}
@@ -323,7 +324,42 @@
   body.simple .stg>*{animation:none!important} body.simple #wipe{display:none}
   .slide.out{opacity:0!important;transition:opacity .3s ease!important}
   .slide.on:not(.t-wipe){transition-delay:.22s}
+  /* poll bars = share of votes */
+  .opt{align-items:center}
+  .opt i{background:#4a0f1a!important;border-right:2px solid #8a1a2c}
+  .opt.lead i{background:var(--red)!important;border-right-color:#ff6b7e}
+  .opt .num{display:flex;align-items:baseline;gap:calc(var(--u)*1);white-space:nowrap}
+  .opt .op{font-size:.62em;color:#ffd9de;font-weight:800;min-width:2.6em;text-align:right}
+  .opt .ol{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:calc(var(--u)*1)}
+  .pq.q-m{font-size:calc(var(--u)*4)} .pq.q-l{font-size:calc(var(--u)*3.2)} .pq.q-xl{font-size:calc(var(--u)*2.6)}
+  .qrbox .lastwin{width:calc(var(--u)*30);border-top:1px solid var(--line);text-align:center}
+  @media (orientation: portrait){
+    .daylist [data-live="list"]{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*1.2)}
+    .daylist .pl .c{display:none} .daylist .pl{font-size:.88em;white-space:nowrap} .daylist .pl .n{overflow:hidden;text-overflow:ellipsis}
+  }
+  /* wide screens: bell schedule as a row of periods; snow graph beside the numbers */
+  @media (orientation: landscape){
+    .nowgrid{grid-template-rows:minmax(0,1fr) auto!important}
+    .nowday{grid-row:1!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date date" "big clock" "sp sp";align-content:center;align-items:end;gap:calc(var(--u)*1) calc(var(--u)*2);padding:calc(var(--u)*2.4) calc(var(--u)*3)!important}
+    .nowday .date{grid-area:date;font-size:calc(var(--u)*2.6)} .nowday .big{grid-area:big;font-size:calc(var(--u)*9)!important}
+    .nowday .bigclock{grid-area:clock;font-size:calc(var(--u)*6.4);text-align:right} .nowday .special{grid-area:sp}
+    .daylist{grid-column:1 / -1;padding:calc(var(--u)*1.4) calc(var(--u)*1.8)!important}
+    .daylist [data-live="list"]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(var(--u)*.8)}
+    .daylist .pl{display:flex!important;flex-direction:column;gap:calc(var(--u)*.2);padding:calc(var(--u)*.9) calc(var(--u)*1)!important;background:#231e1f;border-radius:calc(var(--u)*.8);font-size:calc(var(--u)*1.7)!important}
+    .daylist .pl .n{font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .daylist .pl .c{font-size:.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}
+    .resorts.n1 .rt-in,.resorts.n2 .rt-in,.resorts.n3 .rt-in{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:calc(var(--u)*2.2)}
+    .resorts.n1 .rt-top,.resorts.n2 .rt-top,.resorts.n3 .rt-top{grid-column:1;grid-row:1}
+    .resorts.n1 .rt-stats,.resorts.n2 .rt-stats,.resorts.n3 .rt-stats{grid-column:1;grid-row:2;align-self:start;grid-template-columns:1fr!important;gap:calc(var(--u)*.6)}
+    .resorts.n1 .rt-graph,.resorts.n2 .rt-graph,.resorts.n3 .rt-graph{grid-column:2;grid-row:1 / span 2;margin:0;height:100%}
+    .resorts.n1 .rt-stats>div,.resorts.n2 .rt-stats>div,.resorts.n3 .rt-stats>div{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*1)}
+  }
   /* ===== CONDITIONS ===== */
+  .rt-graph{flex:1 1 auto;min-height:calc(var(--u)*7)}
+  .rt-graph .sg{flex:1;min-height:0;align-items:stretch}
+  .rt-graph .sc{height:100%;min-height:0}
+  .rt-graph .st{flex:1;height:auto!important;min-height:calc(var(--u)*3)}
+  .sc b{font-size:calc(var(--u)*1.8)!important} .sc em{font-size:calc(var(--u)*1.45)!important}
+
   /* snowfall graph */
   .sg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.8);padding-left:calc(var(--u)*2.6)}
   .sg-line{position:absolute;left:0;right:0;top:calc(var(--u)*2.1);border-top:1px dashed rgba(143,211,255,.28)}
@@ -419,6 +455,14 @@
   @keyframes badge{0%,100%{opacity:1}50%{opacity:.55}}
   .cond-town.snowing-town{background:var(--panel)}
 
+  @media (orientation: landscape){
+    .nowpanel{padding:calc(var(--u)*1.8) calc(var(--u)*2.4);gap:calc(var(--u)*.5)}
+    .np-title{font-size:calc(var(--u)*4.4)} .np-sub{font-size:calc(var(--u)*2.6)} .np-left span{font-size:calc(var(--u)*5.8)}
+    .daylist{padding:calc(var(--u)*1.5) calc(var(--u)*2)} .daylist .kicker{margin-bottom:calc(var(--u)*.6)!important}
+    .daylist .pl{font-size:calc(var(--u)*1.75);padding:calc(var(--u)*.28) calc(var(--u)*.9)}
+    .pq{font-size:calc(var(--u)*4.2)} .pq.q-m{font-size:calc(var(--u)*3.5)} .pq.q-l{font-size:calc(var(--u)*2.8)} .pq.q-xl{font-size:calc(var(--u)*2.3)}
+    .opts{margin-top:calc(var(--u)*1.6)!important;gap:calc(var(--u)*1)!important} .opt{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*1) calc(var(--u)*1.6)}
+    .lastwin{margin-top:calc(var(--u)*1.2);padding-top:calc(var(--u)*1)} .qr{width:calc(var(--u)*24);height:calc(var(--u)*24)} }
   @media (orientation: landscape){ .so.feature{min-height:0;padding:calc(var(--u)*2.6) calc(var(--u)*3);font-size:calc(var(--u)*3.8)} .so{padding:calc(var(--u)*1.4) calc(var(--u)*2.2);font-size:calc(var(--u)*2.5)} .so-list{gap:calc(var(--u)*1.1);overflow:hidden}
     .cd-num{font-size:calc(var(--u)*18)} .cd-tsub{font-size:calc(var(--u)*1.7)} .cd-tile.sun .cd-tsub+.cd-tsub{display:none} .rt .st{height:calc(var(--u)*2.4)!important} .sg-line{top:calc(var(--u)*2.1)} .rt-stats.n3 .val{font-size:calc(var(--u)*2.8)!important} .rt .row{display:none} .sb span{font-size:calc(var(--u)*1.35)} }
   @media (orientation: landscape){ .ccard{inset:1% 0!important;padding:calc(var(--u)*2.2) calc(var(--u)*2.8)!important;gap:calc(var(--u)*1.4)!important}
@@ -861,21 +905,23 @@ function qrSvg(url) {
   qrCache = { url, svg: q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }) };
   return qrCache.svg;
 }
+const lastWin = lp => lp.last && lp.last.winner ? `<div class="lastwin"><b>Last poll</b>${esc(lp.last.question || "")}<span>${lp.last.tie ? "Tie! Top pick:" : "Winner:"} <em>${esc(lp.last.winner)}</em> · ${lp.last.pct}%</span></div>` : "";
 function slidePoll() {
   if (window.LIVE && window.LIVE.enabled && !PREVIEW) {
     const lp = live.poll; if (!lp || !lp.pollId || !(lp.options || []).length) return null;
-    const total = live.counts.reduce((a, b) => a + b, 0), max = Math.max(1, ...live.counts);
-    const lead = Math.max(...live.counts);
-    const opts = lp.options.map((o, i) => `<div class="opt ${total && live.counts[i] === lead ? "lead" : ""}"><i style="width:${live.counts[i] / max * 100}%"></i><span>${String.fromCharCode(65 + i)}. ${esc(o)}</span><span class="num">${live.counts[i]}</span></div>`).join("");
+    const total = live.counts.reduce((a, b) => a + b, 0), lead = Math.max(...live.counts);
+    const pct = n => total ? Math.round(n / total * 100) : 0;
+    const opts = lp.options.map((o, i) => `<div class="opt ${total && live.counts[i] === lead ? "lead" : ""}"><i style="width:${pct(live.counts[i])}%"></i><span class="ol">${String.fromCharCode(65 + i)}. ${esc(o)}</span><span class="num"><b class="oc">${live.counts[i]}</b><small class="op">${pct(live.counts[i])}%</small></span></div>`).join("");
+    const qlen = (lp.question || "").length, qcls = qlen > 110 ? "q-xl" : qlen > 70 ? "q-l" : qlen > 40 ? "q-m" : "";
     const voteUrl = new URL("vote.html", location.href.split("?")[0]).href;
-    return { html: `<div class="poll"><div><div class="kicker">Poll of the Week</div><div class="pq" style="margin-top:calc(var(--u)*1.4)">${esc(lp.question)}</div>
+    return { html: `<div class="poll"><div><div class="kicker">Poll of the Week</div><div class="pq ${qcls}" style="margin-top:calc(var(--u)*1.4)">${esc(lp.question)}</div>
         <div class="opts stg" data-live="opts">${opts}</div>
         <div class="sub" style="margin-top:calc(var(--u)*1.6)" data-live="total">${total} vote${total === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}</div>
-        ${lp.last && lp.last.winner ? `<div class="lastwin"><b>Last poll</b>${esc(lp.last.question || "")}<span>${lp.last.tie ? "Tie! Top pick:" : "Winner:"} <em>${esc(lp.last.winner)}</em> · ${lp.last.pct}%</span></div>` : ""}</div>
-      ${lp.open === false ? "" : `<div class="qrbox"><div class="qr">${qrSvg(voteUrl)}</div><div class="scanvote">Scan to vote</div></div>`}</div>`,
+        ${lp.open === false ? lastWin(lp) : ""}</div>
+      ${lp.open === false ? "" : `<div class="qrbox"><div class="qr">${qrSvg(voteUrl)}</div><div class="scanvote">Scan to vote</div>${lastWin(lp)}</div>`}</div>`,
       live(el) {   // bars move as votes come in
-        const t = live.counts.reduce((a, b) => a + b, 0), mx = Math.max(1, ...live.counts), ld = Math.max(...live.counts);
-        el.querySelectorAll(".opt").forEach((r, i) => { r.querySelector("i").style.width = (live.counts[i] / mx * 100) + "%"; r.querySelector(".num").textContent = live.counts[i]; r.classList.toggle("lead", t > 0 && live.counts[i] === ld); });
+        const t = live.counts.reduce((a, b) => a + b, 0), ld = Math.max(...live.counts), pc = n => t ? Math.round(n / t * 100) : 0;
+        el.querySelectorAll(".opt").forEach((r, i) => { r.querySelector("i").style.width = pc(live.counts[i]) + "%"; r.querySelector(".oc").textContent = live.counts[i]; r.querySelector(".op").textContent = pc(live.counts[i]) + "%"; r.classList.toggle("lead", t > 0 && live.counts[i] === ld); });
         const tt = el.querySelector('[data-live="total"]'); if (tt) tt.textContent = `${t} vote${t === 1 ? "" : "s"}${lp.open === false ? " · voting closed" : ""}`;
       } };
   }
@@ -1024,7 +1070,7 @@ function nowPanelHTML() {
 }
 function dayListHTML() {
   const cp = currentPeriod(); if (!cp.ps) return "";
-  const W = 4, start = cp.state === "after" ? Math.max(0, cp.ps.length - W) : Math.max(0, Math.min(Math.floor(cp.i ?? 0) - 1, cp.ps.length - W));
+  const W = 99, start = 0;
   return cp.ps.map((p, i) => i < start || i >= start + W ? "" : `<div class="pl ${cp.state === "in" && cp.i === i ? "on" : ""} ${(cp.state === "after" || (cp.i != null && i < cp.i)) ? "done" : ""}">
       <span class="t num">${fmt12(p.start)}</span><span class="n">${esc(p.label)}</span><span class="c">${esc(p.cls || p.note || "")}</span></div>`).join("");
 }
