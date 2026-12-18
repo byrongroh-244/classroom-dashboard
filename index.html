@@ -867,7 +867,7 @@ function classCard(cls, period, date, isToday) {
     test = `<div class="cc-test"><div class="n num" ${dd === 0 ? 'style="font-size:calc(var(--u)*4.4)"' : ""}>${dd === 0 ? "TODAY" : dd}${dd > 0 ? `<small>day${dd === 1 ? "" : "s"}</small>` : ""}</div>
       <div class="w">${dd === 0 ? "Test today" : "until the next test"}<span>${esc(nt.section)} · ${esc(fmtShort(nt.when))}</span></div></div>`;
   } else test = `<div class="cc-test none"><div class="w">No test scheduled</div></div>`;
-  return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em;margin-right:.6em">${colorWord(cls.color)}</span>${esc(period.label)} · ${fmt12(period.start)}–${fmt12(period.end)}</div><div class="cc-name">${esc(cls.name)}</div></div></div>
+  return `<div class="cc-head"><div><div class="cc-per"><span class="pill ${cls.color}" style="font-size:.8em;vertical-align:.15em">${colorWord(cls.color)} Day</span></div><div class="cc-name">${esc(cls.name)}</div></div></div>
     <div class="cc-body">${body}</div>${test}`;
 }
 
