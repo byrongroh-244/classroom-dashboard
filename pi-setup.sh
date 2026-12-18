@@ -17,6 +17,8 @@ sudo timedatectl set-timezone America/Denver || true
 if [ -f /etc/default/htpdate ]; then sudo sed -i 's/^HTP_SERVERS=.*/HTP_SERVERS="www.google.com www.cloudflare.com"/' /etc/default/htpdate; fi
 sudo systemctl enable --now htpdate 2>/dev/null || true
 sudo htpdate -s -t www.google.com || true
+# belt and braces: reset the clock 1 min after every boot and every 30 min (some school networks block normal clock sync)
+printf '@reboot root sleep 60 && /usr/sbin/htpdate -s -t www.google.com\n*/30 * * * * root /usr/sbin/htpdate -s -t www.google.com\n' | sudo tee /etc/cron.d/hawks-clock >/dev/null || true
 
 echo "==> Screen never goes to sleep"
 sudo raspi-config nonint do_blanking 1 || true
