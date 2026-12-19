@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-19T08:08Z",
+  "updated": "2026-12-19T14:23Z",
   "resorts": {
     "Bridger Bowl": {
-      "inches": 30,
+      "inches": 33,
       "label": "Settled base (Alpine)",
       "source": "bridgerbowl.com",
       "stale": false,
-      "since": "2026-12-19T08:08Z"
+      "since": "2026-12-19T14:23Z"
     },
     "Big Sky": {
-      "inches": 33,
+      "inches": 31,
       "label": "Base depth",
       "reported": "2026-12-19",
       "source": "bigskyresort.com",
       "stale": false,
-      "since": "2026-12-19T01:25Z"
+      "since": "2026-12-19T14:23Z"
     },
     "Showdown": {
       "inches": 18,
       "label": "Base depth",
-      "reported": "2026-12-18",
+      "reported": "2026-12-19",
       "source": "showdownmontana.com",
       "stale": false,
       "since": "2026-12-18T01:50Z"
     },
     "Discovery": {
-      "inches": 16,
+      "inches": 20,
       "label": "Base depth",
       "source": "skidiscovery.com",
       "stale": false,
-      "since": "2026-12-18T01:50Z"
+      "since": "2026-12-19T14:23Z"
     }
   }
 }
