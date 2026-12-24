@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T00:31Z",
+  "updated": "2026-12-24T09:00Z",
   "resorts": {
     "Bridger Bowl": {
       "inches": 42,
@@ -9,12 +9,12 @@
       "since": "2026-12-24T00:31Z"
     },
     "Big Sky": {
-      "inches": 37,
+      "inches": 34,
       "label": "Base depth",
       "reported": "2026-12-24",
       "source": "bigskyresort.com",
       "stale": false,
-      "since": "2026-12-24T00:31Z"
+      "since": "2026-12-24T09:00Z"
     },
     "Showdown": {
       "inches": 18,
@@ -28,7 +28,7 @@
       "inches": 26,
       "label": "Base depth",
       "source": "skidiscovery.com",
-      "stale": false,
+      "stale": true,
       "since": "2026-12-20T18:38Z"
     }
   }
