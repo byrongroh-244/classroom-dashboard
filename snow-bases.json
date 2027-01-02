@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T06:48Z",
+  "updated": "2027-01-02T15:31Z",
   "resorts": {
     "Bridger Bowl": {
       "inches": 43,
@@ -19,17 +19,17 @@
     "Showdown": {
       "inches": 18,
       "label": "Base depth",
-      "reported": "2027-01-01",
+      "reported": "2027-01-02",
       "source": "showdownmontana.com",
       "stale": false,
       "since": "2026-12-18T01:50Z"
     },
     "Discovery": {
-      "inches": 26,
+      "inches": 24,
       "label": "Base depth",
       "source": "skidiscovery.com",
       "stale": false,
-      "since": "2026-12-27T22:28Z"
+      "since": "2027-01-02T15:31Z"
     }
   }
 }
